@@ -1,5 +1,10 @@
 <template>
   <div class="login-page">
+    <button class="home-return" type="button" @click="router.push('/')">
+      <span>←</span>
+      返回首页
+    </button>
+
     <section class="product-panel">
       <div class="brand-lockup">
         <span class="logo-mark">
@@ -181,6 +186,7 @@ const handleLogin = async () => {
 
 <style scoped>
 .login-page {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(380px, 0.85fr);
   min-height: 100vh;
@@ -194,6 +200,39 @@ const handleLogin = async () => {
     #f7f8fb;
   background-size: auto, auto, 30px 30px, 30px 30px;
   overflow-x: hidden;
+}
+
+.home-return {
+  position: fixed;
+  top: 24px;
+  right: 28px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #111827;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  box-shadow: 5px 6px 0 rgba(17, 24, 39, 0.06);
+  backdrop-filter: blur(16px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.home-return span {
+  color: #18a0fb;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.home-return:hover {
+  border-color: rgba(24, 160, 251, 0.32);
+  box-shadow: 8px 8px 0 rgba(24, 160, 251, 0.12);
+  transform: translateY(-2px);
 }
 
 .product-panel,
@@ -546,7 +585,13 @@ const handleLogin = async () => {
 
 @media (max-width: 640px) {
   .login-page {
-    padding: 14px;
+    padding: 72px 14px 14px;
+  }
+
+  .home-return {
+    top: 16px;
+    right: 16px;
+    padding: 9px 13px;
   }
 
   .product-panel {

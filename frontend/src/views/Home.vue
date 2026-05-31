@@ -15,7 +15,7 @@
 
     <section class="hero-section">
       <div class="hero-media" aria-hidden="true">
-        <div class="media-window">
+        <div class="media-window interactive-panel">
           <div class="mock-toolbar">
             <span />
             <span />
@@ -23,15 +23,15 @@
           </div>
           <div class="mock-canvas">
             <div class="trend-line" />
-            <div class="floating-card card-one">
+            <div class="floating-card card-one interactive-float">
               <em>Hot Topic</em>
               <strong># 热点正在升温</strong>
             </div>
-            <div class="floating-card card-two">
+            <div class="floating-card card-two interactive-float">
               <em>Sentiment</em>
               <strong>正面 48%</strong>
             </div>
-            <div class="floating-card card-three">
+            <div class="floating-card card-three interactive-float">
               <em>Risk</em>
               <strong>风险等级：中</strong>
             </div>
@@ -40,7 +40,7 @@
       </div>
 
       <div class="hero-content">
-        <div class="hero-glass">
+        <div class="hero-glass interactive-panel">
           <p class="eyebrow">PulseCanvas Public Opinion Workflow</p>
           <h1>舆情画布，让热点发现、采集、情感研判与报告生成自然流转</h1>
           <p>
@@ -65,7 +65,7 @@
       </div>
 
       <div class="process-steps">
-        <article v-for="step in processSteps" :key="step.title" class="process-card">
+        <article v-for="step in processSteps" :key="step.title" class="process-card interactive-panel">
           <div class="step-copy">
             <span :style="{ background: step.color }">{{ step.index }}</span>
             <h3>{{ step.title }}</h3>
@@ -197,6 +197,16 @@ const scrollToProcess = () => {
   font: inherit;
   font-size: 18px;
   font-weight: 900;
+  transition: transform 0.2s ease;
+}
+
+.home-brand:hover {
+  transform: translateY(-2px);
+}
+
+.home-brand:hover .logo-mark {
+  box-shadow: 7px 8px 0 rgba(24, 160, 251, 0.15);
+  transform: rotate(2deg) scale(1.04);
 }
 
 .logo-mark {
@@ -210,6 +220,7 @@ const scrollToProcess = () => {
   background: #fff;
   box-shadow: 4px 5px 0 rgba(17, 24, 39, 0.08);
   transform: rotate(-2deg);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
 }
 
 .logo-line {
@@ -284,6 +295,12 @@ const scrollToProcess = () => {
   box-shadow: 18px 24px 0 rgba(17, 24, 39, 0.05);
   transform: perspective(1100px) rotateX(8deg) scale(1.08);
   animation: stage-float 9s ease-in-out infinite;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.media-window:hover {
+  box-shadow: 24px 30px 0 rgba(24, 160, 251, 0.08);
+  transform: perspective(1100px) rotateX(6deg) scale(1.1) translateY(-8px);
 }
 
 .mock-toolbar {
@@ -325,6 +342,7 @@ const scrollToProcess = () => {
   border-right: 8px solid rgba(162, 89, 255, 0.42);
   border-radius: 55% 38% 45% 40%;
   transform: rotate(-8deg);
+  animation: line-pulse 4.8s ease-in-out infinite;
 }
 
 .floating-card {
@@ -335,6 +353,13 @@ const scrollToProcess = () => {
   border-radius: 22px;
   background: #fff;
   box-shadow: 6px 8px 0 rgba(17, 24, 39, 0.06);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.floating-card:hover {
+  animation-play-state: paused;
+  box-shadow: 10px 12px 0 rgba(17, 24, 39, 0.08);
+  transform: translateY(-6px) rotate(1deg);
 }
 
 .floating-card em,
@@ -356,16 +381,19 @@ const scrollToProcess = () => {
 .card-one {
   left: 10%;
   top: 18%;
+  animation: card-drift-a 7s ease-in-out infinite;
 }
 
 .card-two {
   right: 12%;
   top: 28%;
+  animation: card-drift-b 7.5s ease-in-out infinite;
 }
 
 .card-three {
   left: 40%;
   bottom: 15%;
+  animation: card-drift-c 8s ease-in-out infinite;
 }
 
 .hero-content {
@@ -382,6 +410,13 @@ const scrollToProcess = () => {
   background: rgba(255, 255, 255, 0.72);
   box-shadow: 18px 22px 0 rgba(17, 24, 39, 0.06);
   backdrop-filter: blur(18px);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+}
+
+.hero-glass:hover {
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 22px 26px 0 rgba(162, 89, 255, 0.08);
+  transform: translateY(-4px);
 }
 
 .eyebrow {
@@ -457,6 +492,17 @@ const scrollToProcess = () => {
   border-radius: 32px;
   background: #f9fafc;
   box-shadow: 8px 10px 0 rgba(17, 24, 39, 0.05);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.process-card:hover {
+  border-color: rgba(24, 160, 251, 0.28);
+  box-shadow: 13px 15px 0 rgba(17, 24, 39, 0.07);
+  transform: translateY(-8px);
+}
+
+.process-card:hover .step-copy span {
+  transform: rotate(-5deg) scale(1.06);
 }
 
 .step-copy span {
@@ -467,6 +513,7 @@ const scrollToProcess = () => {
   border-radius: 50%;
   color: #fff;
   font-weight: 900;
+  transition: transform 0.24s ease;
 }
 
 .step-copy h3 {
@@ -495,6 +542,11 @@ const scrollToProcess = () => {
   border-radius: 26px;
   background: #fff;
   box-shadow: 6px 8px 0 rgba(17, 24, 39, 0.05);
+  transition: transform 0.28s ease;
+}
+
+.process-card:hover .demo-panel {
+  transform: rotate(1deg);
 }
 
 .demo-top {
@@ -530,6 +582,24 @@ const scrollToProcess = () => {
   min-height: 24px;
   border-radius: 999px 999px 6px 6px;
   background: rgba(24, 160, 251, 0.72);
+  transform-origin: bottom;
+  animation: bar-breathe 3.6s ease-in-out infinite;
+}
+
+.demo-bars b:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.demo-bars b:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.demo-bars b:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.demo-bars b:nth-child(5) {
+  animation-delay: 0.6s;
 }
 
 .demo-panel.green .demo-bars b {
@@ -558,6 +628,12 @@ const scrollToProcess = () => {
   color: #4b5563;
   font-style: normal;
   font-weight: 800;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.demo-tags em:hover {
+  background: #fff;
+  transform: translateY(-2px);
 }
 
 .final-cta {
@@ -588,6 +664,58 @@ const scrollToProcess = () => {
   }
   50% {
     transform: perspective(1100px) rotateX(8deg) scale(1.08) translateY(-18px);
+  }
+}
+
+@keyframes line-pulse {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: rotate(-8deg) scaleX(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: rotate(-8deg) scaleX(1.04);
+  }
+}
+
+@keyframes card-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(8px, -10px, 0) rotate(1deg);
+  }
+}
+
+@keyframes card-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(1deg);
+  }
+  50% {
+    transform: translate3d(-10px, 8px, 0) rotate(-1deg);
+  }
+}
+
+@keyframes card-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes bar-breathe {
+  0%,
+  100% {
+    transform: scaleY(0.96);
+  }
+  50% {
+    transform: scaleY(1.04);
   }
 }
 
