@@ -6,11 +6,22 @@
         <h2>舆情分析画布</h2>
         <p>滚动浏览话题，查看情感分布、评论趋势、关键词和风险评论。</p>
       </div>
+      <div class="topic-rail" v-if="topics.length">
+        <div class="topic-rail-track">
+          <button
+            v-for="topic in topics"
+            :key="topic.id"
+            type="button"
+            class="topic-chip"
+            :class="{ active: selectedTopicId === topic.id }"
+            @click="selectTopic(topic.id)"
+          >
+            <strong>{{ topic.topicName }}</strong>
+            <span>{{ topic.keyword || '暂无关键词' }}</span>
+          </button>
+        </div>
+      </div>
       <div class="hero-actions">
-        <el-button @click="router.push('/tasks')">
-          <el-icon><Back /></el-icon>
-          返回采集
-        </el-button>
         <el-button type="primary" :disabled="!selectedTopicId" @click="goSummary">
           <el-icon><Right /></el-icon>
           AI 智能总结
@@ -18,140 +29,76 @@
       </div>
     </section>
 
-    <div class="topic-rail" v-if="topics.length">
-      <button
-        v-for="topic in topics"
-        :key="topic.id"
-        type="button"
-        class="topic-chip"
-        :class="{ active: selectedTopicId === topic.id }"
-        @click="selectTopic(topic.id)"
-      >
-        <strong>{{ topic.topicName }}</strong>
-        <span>{{ topic.keyword || '暂无关键词' }}</span>
-      </button>
-    </div>
-
-    <!-- 话题选择 -->
-    <el-card class="mb-20">
-      <el-form :inline="true">
-        <el-form-item label="选择话题">
-          <el-select
-            v-model="selectedTopicId"
-            placeholder="请选择话题"
-            style="width: 300px"
-            @change="loadData"
-          >
-            <el-option
-              v-for="topic in topics"
-              :key="topic.id"
-              :label="topic.topicName"
-            :value="topic.id"
-          />
-        </el-select>
-        </el-form-item>
-      </el-form>
-    </el-card>
-
     <template v-if="selectedTopicId">
-      <!-- 情感统计卡片 -->
-      <el-row :gutter="20" class="mb-20">
-        <el-col :span="6">
-          <el-card shadow="hover">
-            <div class="stat-card">
-              <div class="stat-title">总评论数</div>
-              <div class="stat-value">{{ summary.total || 0 }}</div>
-            </div>
-          </el-card>
-        </el-col>
-        <el-col :span="6">
-          <el-card shadow="hover">
-            <div class="stat-card positive">
-              <div class="stat-title">正面评论</div>
-              <div class="stat-value">{{ summary.positive || 0 }}</div>
-              <div class="stat-percent">
-                {{ getPercent(summary.positive, summary.total) }}%
-              </div>
-            </div>
-          </el-card>
-        </el-col>
-        <el-col :span="6">
-          <el-card shadow="hover">
-            <div class="stat-card neutral">
-              <div class="stat-title">中性评论</div>
-              <div class="stat-value">{{ summary.neutral || 0 }}</div>
-              <div class="stat-percent">
-                {{ getPercent(summary.neutral, summary.total) }}%
-              </div>
-            </div>
-          </el-card>
-        </el-col>
-        <el-col :span="6">
-          <el-card shadow="hover">
-            <div class="stat-card negative">
-              <div class="stat-title">负面评论</div>
-              <div class="stat-value">{{ summary.negative || 0 }}</div>
-              <div class="stat-percent">
-                {{ getPercent(summary.negative, summary.total) }}%
-              </div>
-            </div>
-          </el-card>
-        </el-col>
-      </el-row>
+      <section class="analysis-canvas">
+        <div class="canvas-toolbar">
+          <span>Canvas Metrics</span>
+          <strong>{{ topics.find(item => item.id === selectedTopicId)?.topicName || '当前话题' }}</strong>
+        </div>
 
-      <!-- 饼图 -->
-      <el-row :gutter="20" class="mb-20">
-        <el-col :span="12">
-          <el-card>
-            <template #header>
+        <div class="stat-strip">
+          <div class="stat-card">
+            <div class="stat-title">总评论数</div>
+            <div class="stat-value">{{ summary.total || 0 }}</div>
+          </div>
+          <div class="stat-card positive">
+            <div class="stat-title">正面评论</div>
+            <div class="stat-value">{{ summary.positive || 0 }}</div>
+            <div class="stat-percent">{{ getPercent(summary.positive, summary.total) }}%</div>
+          </div>
+          <div class="stat-card neutral">
+            <div class="stat-title">中性评论</div>
+            <div class="stat-value">{{ summary.neutral || 0 }}</div>
+            <div class="stat-percent">{{ getPercent(summary.neutral, summary.total) }}%</div>
+          </div>
+          <div class="stat-card negative">
+            <div class="stat-title">负面评论</div>
+            <div class="stat-value">{{ summary.negative || 0 }}</div>
+            <div class="stat-percent">{{ getPercent(summary.negative, summary.total) }}%</div>
+          </div>
+        </div>
+
+        <div class="canvas-grid">
+          <section class="canvas-panel chart-panel">
+            <div class="panel-header">
               <span>情感分布</span>
-            </template>
-            <v-chart :option="pieOption" style="height: 350px" autoresize />
-          </el-card>
-        </el-col>
-        <el-col :span="12">
-          <el-card>
-            <template #header>
-              <span>评论趋势（按天）</span>
-            </template>
-            <v-chart :option="lineOption" style="height: 350px" autoresize />
-          </el-card>
-        </el-col>
-      </el-row>
+            </div>
+            <v-chart :option="pieOption" class="chart-box" autoresize />
+          </section>
 
-      <el-row :gutter="20" class="mb-20">
-        <el-col :span="12">
-          <el-card>
-            <template #header>
+          <section class="canvas-panel chart-panel wide">
+            <div class="panel-header">
+              <span>评论趋势（按天）</span>
+            </div>
+            <v-chart :option="lineOption" class="chart-box" autoresize />
+          </section>
+
+          <section class="canvas-panel">
+            <div class="panel-header">
               <span>关键词 Top</span>
-            </template>
+            </div>
             <div class="keyword-list">
               <el-tag v-for="item in report.keywords" :key="item.word" effect="plain">
                 {{ item.word }} {{ item.count }}
               </el-tag>
               <el-empty v-if="!report.keywords?.length" description="暂无关键词" :image-size="60" />
             </div>
-          </el-card>
-        </el-col>
-        <el-col :span="12">
-          <el-card>
-            <template #header>
+          </section>
+
+          <section class="canvas-panel">
+            <div class="panel-header">
               <span>趋势峰值说明</span>
-            </template>
+            </div>
             <div class="peak-box">
               <el-tag :type="riskTagType(report.riskLevel)">风险等级：{{ report.riskLevel || '低' }}</el-tag>
               <el-tag type="info">阶段：{{ report.stage || '暂无数据' }}</el-tag>
               <p>{{ report.conclusion || '暂无分析结论。' }}</p>
               <p>峰值日期：{{ report.peak?.date || '暂无' }}，评论量 {{ report.peak?.count || 0 }} 条。</p>
             </div>
-          </el-card>
-        </el-col>
-      </el-row>
+          </section>
 
-      <!-- 评论列表 -->
-      <el-card>
-        <template #header>
-          <div class="card-header">
+          <section class="canvas-panel comment-panel">
+            <div class="card-header">
             <span>评论列表</span>
             <el-radio-group v-model="sentimentFilter" @change="loadComments">
               <el-radio-button label="">全部</el-radio-button>
@@ -161,9 +108,8 @@
               <el-radio-button label="risk">风险评论</el-radio-button>
             </el-radio-group>
           </div>
-        </template>
 
-        <el-table :data="comments" v-loading="commentLoading" border stripe>
+            <el-table :data="comments" v-loading="commentLoading" border stripe>
           <el-table-column prop="cleanContent" label="评论内容" min-width="400" show-overflow-tooltip />
           <el-table-column prop="publishTime" label="发布时间" width="180" />
           <el-table-column prop="likeCount" label="点赞" width="90">
@@ -187,7 +133,7 @@
           </el-table-column>
         </el-table>
 
-        <el-pagination
+            <el-pagination
           v-model:current-page="currentPage"
           v-model:page-size="pageSize"
           :total="commentTotal"
@@ -197,7 +143,9 @@
           @current-change="loadComments"
           style="margin-top: 20px; justify-content: flex-end"
         />
-      </el-card>
+          </section>
+        </div>
+      </section>
     </template>
 
     <el-empty v-else description="请选择话题查看数据" />
@@ -442,10 +390,10 @@ onMounted(async () => {
 
 <style scoped>
 .analysis-hero {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(240px, 0.82fr) minmax(320px, 1fr) auto;
   gap: 18px;
+  align-items: center;
   margin-bottom: 20px;
   padding: 30px;
   border: 1px solid rgba(17, 24, 39, 0.1);
@@ -479,18 +427,27 @@ onMounted(async () => {
 }
 
 .topic-rail {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 20px;
+  min-width: 0;
   overflow-x: auto;
   padding: 2px 4px 10px;
 }
 
+.topic-rail-track {
+  display: flex;
+  width: max-content;
+  gap: 12px;
+  animation: topic-scroll 28s ease-in-out infinite alternate;
+}
+
+.topic-rail:hover .topic-rail-track {
+  animation-play-state: paused;
+}
+
 .topic-chip {
-  flex: 0 0 280px;
-  padding: 14px;
+  flex: 0 0 230px;
+  padding: 12px 14px;
   border: 1px solid rgba(17, 24, 39, 0.12);
-  border-radius: 18px;
+  border-radius: 16px;
   background: #fff;
   text-align: left;
   cursor: pointer;
@@ -526,8 +483,48 @@ onMounted(async () => {
   white-space: nowrap;
 }
 
-.mb-20 {
-  margin-bottom: 20px;
+.analysis-canvas {
+  overflow: hidden;
+  padding: 22px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 30px;
+  background:
+    linear-gradient(rgba(17, 24, 39, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 24, 39, 0.045) 1px, transparent 1px),
+    rgba(255, 255, 255, 0.94);
+  background-size: 28px 28px;
+  box-shadow: 8px 10px 0 rgba(24, 160, 251, 0.06);
+}
+
+.canvas-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.canvas-toolbar span,
+.canvas-toolbar strong {
+  display: block;
+}
+
+.canvas-toolbar span {
+  color: #18a0fb;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.canvas-toolbar strong {
+  color: #111827;
+  font-size: 22px;
+}
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
 .card-header {
@@ -537,8 +534,12 @@ onMounted(async () => {
 }
 
 .stat-card {
-  text-align: center;
-  padding: 10px 0;
+  min-height: 118px;
+  padding: 18px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 4px 5px 0 rgba(17, 24, 39, 0.05);
 }
 
 .stat-title {
@@ -571,6 +572,43 @@ onMounted(async () => {
   color: #f56c6c;
 }
 
+.canvas-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) minmax(320px, 1.18fr);
+  gap: 18px;
+}
+
+.canvas-panel {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 5px 7px 0 rgba(17, 24, 39, 0.05);
+}
+
+.canvas-panel.wide {
+  grid-column: auto;
+}
+
+.comment-panel {
+  grid-column: 1 / -1;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #111827;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.chart-box {
+  height: 320px;
+}
+
 .keyword-list {
   display: flex;
   flex-wrap: wrap;
@@ -591,14 +629,32 @@ onMounted(async () => {
   margin: 0;
 }
 
+@keyframes topic-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-120px);
+  }
+}
+
 @media (max-width: 760px) {
   .analysis-hero {
     align-items: flex-start;
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 
   .hero-actions {
     justify-content: flex-start;
+  }
+
+  .stat-strip,
+  .canvas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topic-chip {
+    flex-basis: 210px;
   }
 }
 </style>

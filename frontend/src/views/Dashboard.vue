@@ -4,38 +4,19 @@
       <div>
         <p class="eyebrow">Step 01 / Topic Discovery</p>
         <h1>选择一个值得追踪的热点</h1>
-        <p class="hero-desc">从微博热搜选择话题，或直接进入已有话题池，继续完成采集、分析和总结。</p>
+        <p class="hero-desc">从微博热搜选择话题，或手动添加一个需要持续观察的舆情对象。</p>
       </div>
       <div class="hero-actions">
         <el-button type="primary" @click="loadHotTopics" :loading="hotLoading">
           <el-icon><Refresh /></el-icon>
           刷新热搜
         </el-button>
-        <el-button @click="router.push('/topics')">
-          <el-icon><FolderOpened /></el-icon>
-          话题池
-        </el-button>
-        <el-button v-if="existingTopics.length > 0" type="success" @click="router.push('/topics')">
-          <el-icon><Right /></el-icon>
-          直接继续
+        <el-button @click="showCreateDialog">
+          <el-icon><Plus /></el-icon>
+          手动添加话题
         </el-button>
       </div>
     </section>
-
-    <div class="canvas-hints">
-      <div class="hint-card blue">
-        <strong>发现</strong>
-        <span>从实时热搜捕捉公众注意力</span>
-      </div>
-      <div class="hint-card green">
-        <strong>沉淀</strong>
-        <span>加入话题池，形成可追踪对象</span>
-      </div>
-      <div class="hint-card purple">
-        <strong>流转</strong>
-        <span>一键进入采集和分析流程</span>
-      </div>
-    </div>
 
     <el-card class="hot-section">
       <template #header>
@@ -88,6 +69,30 @@
         </div>
       </div>
     </el-card>
+
+    <el-dialog v-model="dialogVisible" title="手动添加话题" width="500px">
+      <el-form :model="topicForm" :rules="rules" ref="formRef" label-width="100px">
+        <el-form-item label="话题名称" prop="topicName">
+          <el-input v-model="topicForm.topicName" placeholder="请输入话题名称" />
+        </el-form-item>
+        <el-form-item label="关键词" prop="keyword">
+          <el-input v-model="topicForm.keyword" placeholder="多个关键词用逗号分隔" />
+        </el-form-item>
+        <el-collapse>
+          <el-collapse-item title="高级选项：微博链接（可选）" name="url">
+            <el-form-item label="话题URL" prop="topicUrl">
+              <el-input v-model="topicForm.topicUrl" placeholder="可粘贴微博话题或搜索链接" />
+            </el-form-item>
+          </el-collapse-item>
+        </el-collapse>
+      </el-form>
+      <template #footer>
+        <el-button @click="dialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="handleManualSubmit" :loading="submitting">
+          添加到话题池
+        </el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -103,6 +108,30 @@ const actionLoading = ref('')
 const hotTopics = ref([])
 const hotResponse = ref(null)
 const existingTopics = ref([])
+const dialogVisible = ref(false)
+const submitting = ref(false)
+const formRef = ref(null)
+
+const topicForm = ref({
+  topicName: '',
+  topicUrl: '',
+  keyword: ''
+})
+
+const rules = {
+  topicName: [
+    { required: true, message: '请输入话题名称', trigger: 'blur' }
+  ]
+}
+
+const showCreateDialog = () => {
+  topicForm.value = {
+    topicName: '',
+    topicUrl: '',
+    keyword: ''
+  }
+  dialogVisible.value = true
+}
 
 const loadExistingTopics = async () => {
   try {
@@ -180,6 +209,24 @@ const openTopic = (topic) => {
   }
 }
 
+const handleManualSubmit = async () => {
+  if (!formRef.value) return
+  await formRef.value.validate(async (valid) => {
+    if (!valid) return
+    submitting.value = true
+    try {
+      const created = await createTopic(topicForm.value)
+      existingTopics.value.unshift(created)
+      ElMessage.success('已加入话题池')
+      dialogVisible.value = false
+    } catch (error) {
+      ElMessage.error('创建失败')
+    } finally {
+      submitting.value = false
+    }
+  })
+}
+
 onMounted(async () => {
   await loadExistingTopics()
   loadHotTopics()
@@ -246,46 +293,6 @@ h1 {
   gap: 12px;
   flex-wrap: wrap;
   justify-content: flex-end;
-}
-
-.canvas-hints {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.hint-card {
-  padding: 16px;
-  border: 1px solid rgba(17, 24, 39, 0.1);
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 4px 5px 0 rgba(17, 24, 39, 0.05);
-}
-
-.hint-card strong,
-.hint-card span {
-  display: block;
-}
-
-.hint-card strong {
-  font-size: 20px;
-}
-
-.hint-card span {
-  margin-top: 6px;
-  color: #6b7280;
-}
-
-.hint-card.blue {
-  border-color: rgba(24, 160, 251, 0.32);
-}
-
-.hint-card.green {
-  border-color: rgba(27, 196, 125, 0.32);
-}
-
-.hint-card.purple {
-  border-color: rgba(162, 89, 255, 0.32);
 }
 
 .card-header,
@@ -393,8 +400,5 @@ h1 {
     justify-content: flex-start;
   }
 
-  .canvas-hints {
-    grid-template-columns: 1fr;
-  }
 }
 </style>

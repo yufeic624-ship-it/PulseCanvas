@@ -5,30 +5,20 @@
         <p class="eyebrow">Step 03 / Collection Board</p>
         <h2>采集进度看板</h2>
         <p>查看任务状态、实时进度和异常信息。采集完成后进入舆情分析画布。</p>
+        <div class="compact-stats">
+          <span v-for="item in boardStats" :key="item.label" :class="item.tone">
+            <strong>{{ item.value }}</strong>
+            {{ item.label }}
+          </span>
+        </div>
       </div>
       <div class="hero-actions">
-        <el-button @click="router.push('/topics')">
-          <el-icon><Back /></el-icon>
-          返回话题池
-        </el-button>
         <el-button type="primary" @click="showCreateDialog">
           <el-icon><Plus /></el-icon>
           创建任务
         </el-button>
-        <el-button type="success" @click="router.push('/analysis')">
-          <el-icon><Right /></el-icon>
-          进入分析
-        </el-button>
       </div>
     </section>
-
-    <div class="task-board">
-      <div v-for="item in boardStats" :key="item.label" class="board-card" :class="item.tone">
-        <span>{{ item.label }}</span>
-        <strong>{{ item.value }}</strong>
-        <em>{{ item.desc }}</em>
-      </div>
-    </div>
 
     <el-card>
       <template #header>
@@ -183,12 +173,11 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getTopics, getTasks, createTask, retryTask, stopTask, deleteTask } from '../api'
 
 const route = useRoute()
-const router = useRouter()
 const loading = ref(false)
 const dialogVisible = ref(false)
 const submitting = ref(false)
@@ -207,10 +196,10 @@ let refreshTimer = null
 const boardStats = computed(() => {
   const count = (statusList) => tasks.value.filter(task => statusList.includes(task.status)).length
   return [
-    { label: '全部任务', value: tasks.value.length, desc: '当前筛选范围', tone: 'blue' },
-    { label: '运行中', value: count(['pending', 'running', 'stopping']), desc: '自动轮询刷新', tone: 'green' },
-    { label: '已完成', value: count(['completed']), desc: '可进入分析', tone: 'purple' },
-    { label: '异常/停止', value: count(['failed', 'stopped']), desc: '可重试或删除', tone: 'orange' }
+    { label: '全部任务', value: tasks.value.length, tone: 'blue' },
+    { label: '运行中', value: count(['pending', 'running', 'stopping']), tone: 'green' },
+    { label: '已完成', value: count(['completed']), tone: 'purple' },
+    { label: '异常/停止', value: count(['failed', 'stopped']), tone: 'orange' }
   ]
 })
 
@@ -486,65 +475,52 @@ onUnmounted(() => {
   color: #6b7280;
 }
 
+.compact-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.compact-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 999px;
+  background: #f8fbff;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.compact-stats strong {
+  color: #111827;
+  font-size: 17px;
+}
+
+.compact-stats .blue {
+  border-color: rgba(24, 160, 251, 0.34);
+}
+
+.compact-stats .green {
+  border-color: rgba(27, 196, 125, 0.34);
+}
+
+.compact-stats .purple {
+  border-color: rgba(162, 89, 255, 0.34);
+}
+
+.compact-stats .orange {
+  border-color: rgba(255, 176, 32, 0.4);
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 10px;
-}
-
-.task-board {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 20px;
-}
-
-.board-card {
-  padding: 18px;
-  border: 1px solid rgba(17, 24, 39, 0.1);
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 4px 5px 0 rgba(17, 24, 39, 0.05);
-}
-
-.board-card span,
-.board-card strong,
-.board-card em {
-  display: block;
-}
-
-.board-card span {
-  color: #6b7280;
-  font-weight: 700;
-}
-
-.board-card strong {
-  margin-top: 8px;
-  font-size: 34px;
-}
-
-.board-card em {
-  margin-top: 4px;
-  color: #6b7280;
-  font-size: 13px;
-  font-style: normal;
-}
-
-.board-card.blue {
-  border-color: rgba(24, 160, 251, 0.32);
-}
-
-.board-card.green {
-  border-color: rgba(27, 196, 125, 0.32);
-}
-
-.board-card.purple {
-  border-color: rgba(162, 89, 255, 0.32);
-}
-
-.board-card.orange {
-  border-color: rgba(255, 176, 32, 0.38);
 }
 
 .card-header {
@@ -590,12 +566,6 @@ onUnmounted(() => {
   line-height: 1.4;
 }
 
-@media (max-width: 1100px) {
-  .task-board {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 760px) {
   .task-hero {
     align-items: flex-start;
@@ -604,10 +574,6 @@ onUnmounted(() => {
 
   .hero-actions {
     justify-content: flex-start;
-  }
-
-  .task-board {
-    grid-template-columns: 1fr;
   }
 }
 </style>
