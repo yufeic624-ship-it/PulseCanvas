@@ -22,6 +22,26 @@
         </p>
       </div>
 
+      <div class="showcase-marquee" aria-label="产品画布预览">
+        <div class="showcase-track">
+          <article
+            v-for="(card, index) in showcaseCards.concat(showcaseCards)"
+            :key="`${card.title}-${index}`"
+            class="showcase-card"
+            :class="card.tone"
+          >
+            <div class="showcase-topline">
+              <span>{{ card.label }}</span>
+              <em>{{ card.value }}</em>
+            </div>
+            <strong>{{ card.title }}</strong>
+            <div class="mini-chart">
+              <i v-for="point in card.points" :key="point" :style="{ height: point + '%' }" />
+            </div>
+          </article>
+        </div>
+      </div>
+
       <div class="workflow-strip">
         <div v-for="item in workflow" :key="item.title" class="workflow-item">
           <span :style="{ background: item.color }">{{ item.index }}</span>
@@ -106,6 +126,13 @@ const workflow = [
   { index: '04', title: '报告', desc: '结论与证据链', color: '#ffb020' }
 ]
 
+const showcaseCards = [
+  { label: 'Trend', value: '+38%', title: '热度趋势画布', tone: 'blue', points: [28, 38, 42, 70, 62, 88] },
+  { label: 'Risk', value: '中', title: '风险词追踪', tone: 'red', points: [44, 52, 48, 68, 74, 58] },
+  { label: 'Topic', value: '50', title: '热搜候选流', tone: 'green', points: [34, 46, 66, 54, 82, 76] },
+  { label: 'Report', value: 'AI', title: '智能总结预览', tone: 'purple', points: [22, 36, 48, 64, 72, 90] }
+]
+
 const loginForm = reactive({
   username: '',
   password: '',
@@ -166,6 +193,7 @@ const handleLogin = async () => {
     linear-gradient(90deg, rgba(17, 24, 39, 0.045) 1px, transparent 1px),
     #f7f8fb;
   background-size: auto, auto, 30px 30px, 30px 30px;
+  overflow-x: hidden;
 }
 
 .product-panel,
@@ -175,8 +203,10 @@ const handleLogin = async () => {
 
 .product-panel {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   justify-content: space-between;
+  overflow: hidden;
   padding: 34px;
   border: 1px solid rgba(17, 24, 39, 0.08);
   border-radius: 28px;
@@ -255,6 +285,7 @@ const handleLogin = async () => {
 }
 
 .hero-copy {
+  min-width: 0;
   max-width: 760px;
 }
 
@@ -264,11 +295,12 @@ const handleLogin = async () => {
 }
 
 .hero-copy h2 {
-  max-width: 760px;
+  max-width: 100%;
   margin-top: 12px;
-  font-size: clamp(42px, 6vw, 78px);
+  font-size: clamp(38px, 5.4vw, 68px);
   line-height: 1.02;
   letter-spacing: 0;
+  overflow-wrap: anywhere;
 }
 
 .hero-copy p:last-child {
@@ -277,6 +309,138 @@ const handleLogin = async () => {
   color: #4b5563;
   font-size: 18px;
   line-height: 1.8;
+}
+
+.showcase-marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 8px -8px;
+  padding: 8px;
+}
+
+.showcase-marquee::before,
+.showcase-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  width: 58px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.showcase-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), transparent);
+}
+
+.showcase-marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0.95), transparent);
+}
+
+.showcase-track {
+  display: flex;
+  width: max-content;
+  gap: 14px;
+  animation: marquee-scroll 24s linear infinite;
+}
+
+.showcase-marquee:hover .showcase-track {
+  animation-play-state: paused;
+}
+
+.showcase-card {
+  width: 210px;
+  padding: 14px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 4px 5px 0 rgba(17, 24, 39, 0.05);
+}
+
+.showcase-card strong {
+  display: block;
+  margin-top: 12px;
+  color: #111827;
+}
+
+.showcase-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.showcase-topline em {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 24px;
+  border-radius: 999px;
+  color: #fff;
+  font-style: normal;
+}
+
+.showcase-card.blue .showcase-topline em {
+  background: #18a0fb;
+}
+
+.showcase-card.red .showcase-topline em {
+  background: #f24e1e;
+}
+
+.showcase-card.green .showcase-topline em {
+  background: #1bc47d;
+}
+
+.showcase-card.purple .showcase-topline em {
+  background: #a259ff;
+}
+
+.mini-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  height: 58px;
+  margin-top: 12px;
+  padding: 8px 8px 0;
+  border-left: 2px solid rgba(17, 24, 39, 0.12);
+  border-bottom: 2px solid rgba(17, 24, 39, 0.12);
+}
+
+.mini-chart i {
+  display: block;
+  width: 12px;
+  min-height: 12px;
+  border-radius: 999px 999px 0 0;
+  background: rgba(24, 160, 251, 0.75);
+}
+
+.showcase-card.red .mini-chart i {
+  background: rgba(242, 78, 30, 0.72);
+}
+
+.showcase-card.green .mini-chart i {
+  background: rgba(27, 196, 125, 0.72);
+}
+
+.showcase-card.purple .mini-chart i {
+  background: rgba(162, 89, 255, 0.72);
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 7px));
+  }
 }
 
 .workflow-strip {

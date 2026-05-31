@@ -37,69 +37,57 @@
       </div>
     </div>
 
-    <el-row :gutter="20">
-      <el-col :xs="24" :lg="16">
-        <el-card>
-          <template #header>
-            <div class="card-header">
-              <span>微博热搜候选</span>
-              <el-tag v-if="hotResponse" :type="hotResponse.success ? 'success' : 'warning'">
-                {{ hotResponse.success ? '已获取' : '获取失败' }}
-              </el-tag>
-            </div>
-          </template>
+    <el-card class="hot-section">
+      <template #header>
+        <div class="card-header">
+          <div>
+            <span>微博热搜候选</span>
+            <p>选择一个话题，把它放入 PulseCanvas 的后续采集链路。</p>
+          </div>
+          <el-tag v-if="hotResponse" :type="hotResponse.success ? 'success' : 'warning'">
+            {{ hotResponse.success ? '已获取' : '获取失败' }}
+          </el-tag>
+        </div>
+      </template>
 
-          <el-alert
-            v-if="hotResponse && !hotResponse.success"
-            :title="hotResponse.message || '微博热搜暂不可用'"
-            type="warning"
-            show-icon
-            :closable="false"
-            class="mb-16"
-          />
+      <el-alert
+        v-if="hotResponse && !hotResponse.success"
+        :title="hotResponse.message || '微博热搜暂不可用'"
+        type="warning"
+        show-icon
+        :closable="false"
+        class="mb-16"
+      />
 
-          <el-empty v-if="!hotLoading && hotTopics.length === 0" description="暂无热搜数据，请联系管理员检查 Cookie 池" />
+      <el-empty v-if="!hotLoading && hotTopics.length === 0" description="暂无热搜数据，请联系管理员检查 Cookie 池" />
 
-          <div v-else class="hot-list" v-loading="hotLoading">
-          <div v-for="topic in hotTopics" :key="topic.keyword" class="hot-card">
-            <div class="rank">#{{ topic.rank }}</div>
-            <div class="hot-main">
-              <div class="hot-title">{{ topic.title }}</div>
-                <div class="hot-meta">
-                  <span>{{ topic.heat || '热度未知' }}</span>
-                  <span>{{ topic.source || 'weibo' }}</span>
-                </div>
-              </div>
-              <div class="hot-actions">
-                <el-button size="small" @click="openTopic(topic)">
-                  <el-icon><Link /></el-icon>
-                  微博
-                </el-button>
-                <el-button size="small" type="primary" @click="addTopic(topic)" :loading="actionLoading === topic.keyword">
-                  加入话题
-                </el-button>
-                <el-button size="small" type="success" @click="addAndCrawl(topic)" :loading="actionLoading === topic.keyword">
-                  加入并采集
-                </el-button>
-              </div>
+      <div v-else class="hot-list" v-loading="hotLoading">
+        <div v-for="topic in hotTopics" :key="topic.keyword" class="hot-card">
+          <div class="rank">
+            <span>#{{ topic.rank }}</span>
+          </div>
+          <div class="hot-main">
+            <div class="hot-title">{{ topic.title }}</div>
+            <div class="hot-meta">
+              <span>{{ topic.heat || '热度未知' }}</span>
+              <span>{{ topic.source || 'weibo' }}</span>
             </div>
           </div>
-        </el-card>
-      </el-col>
-
-      <el-col :xs="24" :lg="8">
-        <el-card class="quick-card">
-          <template #header>
-            <span>快捷入口</span>
-          </template>
-          <div class="quick-links">
-            <el-button @click="router.push('/topics')">管理话题池</el-button>
-            <el-button @click="router.push('/tasks')">查看采集任务</el-button>
-            <el-button @click="router.push('/analysis')">进入舆情分析</el-button>
+          <div class="hot-actions">
+            <el-button size="small" @click="openTopic(topic)">
+              <el-icon><Link /></el-icon>
+              微博
+            </el-button>
+            <el-button size="small" type="primary" @click="addTopic(topic)" :loading="actionLoading === topic.keyword">
+              加入话题
+            </el-button>
+            <el-button size="small" type="success" @click="addAndCrawl(topic)" :loading="actionLoading === topic.keyword">
+              加入并采集
+            </el-button>
           </div>
-        </el-card>
-      </el-col>
-    </el-row>
+        </div>
+      </div>
+    </el-card>
   </div>
 </template>
 
@@ -260,10 +248,6 @@ h1 {
   justify-content: flex-end;
 }
 
-.quick-card {
-  margin-top: 20px;
-}
-
 .canvas-hints {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -307,14 +291,20 @@ h1 {
 .card-header,
 .hot-card,
 .hot-actions,
-.hot-meta,
-.quick-links {
+.hot-meta {
   display: flex;
   align-items: center;
 }
 
 .card-header {
   justify-content: space-between;
+  gap: 16px;
+}
+
+.card-header p {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 13px;
 }
 
 .mb-16 {
@@ -324,15 +314,15 @@ h1 {
 .hot-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   min-height: 120px;
 }
 
 .hot-card {
-  gap: 14px;
-  padding: 16px;
+  gap: 18px;
+  padding: 18px;
   border: 1px solid rgba(17, 24, 39, 0.1);
-  border-radius: 16px;
+  border-radius: 20px;
   background: #fff;
   box-shadow: 3px 4px 0 rgba(17, 24, 39, 0.04);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -344,9 +334,20 @@ h1 {
 }
 
 .rank {
-  width: 46px;
-  color: #f56c6c;
-  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.rank span {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 2px solid rgba(242, 78, 30, 0.22);
+  border-radius: 50%;
+  background: rgba(242, 78, 30, 0.08);
+  color: #f24e1e;
+  font-weight: 900;
+  transform: rotate(-4deg);
 }
 
 .hot-main {
@@ -355,8 +356,9 @@ h1 {
 }
 
 .hot-title {
-  font-weight: 600;
-  color: #303133;
+  color: #111827;
+  font-size: 18px;
+  font-weight: 800;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -373,23 +375,6 @@ h1 {
   gap: 8px;
   flex-wrap: wrap;
   justify-content: flex-end;
-}
-
-.tip {
-  margin-top: 0;
-  color: #909399;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.quick-links {
-  flex-direction: column;
-  gap: 10px;
-  align-items: stretch;
-}
-
-.quick-links .el-button {
-  margin-left: 0;
 }
 
 @media (max-width: 900px) {

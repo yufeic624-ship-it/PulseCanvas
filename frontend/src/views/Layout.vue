@@ -57,12 +57,34 @@
       </el-dropdown>
     </header>
 
+    <button
+      v-if="isWorkflowPage"
+      class="workflow-arrow arrow-left"
+      type="button"
+      :disabled="!previousStep"
+      aria-label="上一步"
+      @click="goStep(previousStep)"
+    >
+      ←
+    </button>
+    <button
+      v-if="isWorkflowPage"
+      class="workflow-arrow arrow-right"
+      type="button"
+      :aria-label="nextStep ? '下一步' : '回到选题'"
+      @click="goStep(nextStep || workflowSteps[0])"
+    >
+      →
+    </button>
+
     <main class="workflow-main">
-      <router-view v-slot="{ Component, route }">
-        <transition :name="route.meta.transitionName || 'page-forward'" mode="out-in">
-          <component :is="Component" :key="route.fullPath" />
-        </transition>
-      </router-view>
+      <div class="workflow-frame">
+        <router-view v-slot="{ Component, route }">
+          <transition :name="route.meta.transitionName || 'page-forward'" mode="out-in">
+            <component :is="Component" :key="route.fullPath" />
+          </transition>
+        </router-view>
+      </div>
     </main>
   </div>
 </template>
@@ -86,9 +108,18 @@ const workflowSteps = [
 const currentStep = computed(() => Number(route.meta.step || 0))
 const username = computed(() => localStorage.getItem('username') || '用户')
 const role = computed(() => localStorage.getItem('role') || 'USER')
+const isWorkflowPage = computed(() => currentStep.value > 0)
+const previousStep = computed(() => workflowSteps.find(step => step.step === currentStep.value - 1))
+const nextStep = computed(() => workflowSteps.find(step => step.step === currentStep.value + 1))
 
 const go = (path) => {
   router.push(path)
+}
+
+const goStep = (step) => {
+  if (step?.path) {
+    router.push(step.path)
+  }
 }
 
 const handleCommand = (command) => {
@@ -111,12 +142,14 @@ const handleCommand = (command) => {
 
 <style scoped>
 .workflow-shell {
+  position: relative;
   min-height: 100vh;
   background:
     linear-gradient(rgba(24, 160, 251, 0.055) 1px, transparent 1px),
     linear-gradient(90deg, rgba(24, 160, 251, 0.055) 1px, transparent 1px),
     #f7f8fb;
   background-size: 28px 28px;
+  overflow-x: hidden;
 }
 
 .topbar {
@@ -295,7 +328,58 @@ const handleCommand = (command) => {
 .workflow-main {
   position: relative;
   overflow: hidden;
-  padding: 24px;
+  padding: 28px 0 44px;
+}
+
+.workflow-frame {
+  position: relative;
+  z-index: 2;
+  width: min(1120px, 70vw);
+  min-height: calc(100vh - 132px);
+  margin: 0 auto;
+}
+
+.workflow-arrow {
+  position: fixed;
+  top: 50%;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 2px solid #111827;
+  border-radius: 48% 52% 46% 54%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111827;
+  cursor: pointer;
+  font-size: 28px;
+  font-weight: 900;
+  box-shadow: 5px 6px 0 rgba(17, 24, 39, 0.08);
+  transform: translateY(-50%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.workflow-arrow:disabled {
+  cursor: not-allowed;
+  opacity: 0.32;
+}
+
+.arrow-left {
+  left: max(28px, calc((100vw - min(1120px, 70vw)) / 2 - 92px));
+}
+
+.arrow-right {
+  right: max(28px, calc((100vw - min(1120px, 70vw)) / 2 - 92px));
+}
+
+.arrow-left:not(:disabled):hover {
+  transform: translate(-3px, -50%);
+  box-shadow: 8px 8px 0 rgba(24, 160, 251, 0.16);
+}
+
+.arrow-right:not(:disabled):hover {
+  transform: translate(3px, -50%);
+  box-shadow: 8px 8px 0 rgba(162, 89, 255, 0.16);
 }
 
 .page-forward-enter-active,
@@ -340,6 +424,14 @@ const handleCommand = (command) => {
   .step-pill {
     flex: 0 0 auto;
   }
+
+  .workflow-frame {
+    width: calc(100vw - 28px);
+  }
+
+  .workflow-arrow {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
@@ -348,7 +440,7 @@ const handleCommand = (command) => {
   }
 
   .workflow-main {
-    padding: 14px;
+    padding: 14px 0 28px;
   }
 
   .avatar-meta,
