@@ -1,0 +1,72 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]: 舆情分析系统
+    - menubar [ref=e6]:
+      - menuitem "工作台" [ref=e7] [cursor=pointer]:
+        - img [ref=e9]
+        - generic [ref=e11]: 工作台
+      - menuitem "话题池" [ref=e12] [cursor=pointer]:
+        - img [ref=e14]
+        - generic [ref=e16]: 话题池
+      - menuitem "采集任务" [ref=e17] [cursor=pointer]:
+        - img [ref=e19]
+        - generic [ref=e21]: 采集任务
+      - menuitem "舆情分析" [ref=e22] [cursor=pointer]:
+        - img [ref=e24]
+        - generic [ref=e26]: 舆情分析
+      - menuitem "总结报告" [ref=e27] [cursor=pointer]:
+        - img [ref=e29]
+        - generic [ref=e31]: 总结报告
+  - generic [ref=e32]:
+    - button "管理员" [ref=e36] [cursor=pointer]:
+      - img [ref=e38]
+      - text: 管理员
+    - main [ref=e40]:
+      - generic [ref=e41]:
+        - generic [ref=e42]:
+          - generic [ref=e43]:
+            - paragraph [ref=e44]: 微博舆情监测
+            - heading "舆情监测工作台" [level=1] [ref=e45]
+            - paragraph [ref=e46]: 从微博热搜选择话题，加入话题池后启动采集，并进入分析与总结流程。
+          - generic [ref=e47]:
+            - button "刷新热搜" [disabled]:
+              - generic:
+                - img
+              - generic:
+                - generic:
+                  - img
+                - text: 刷新热搜
+            - button "话题池" [ref=e48] [cursor=pointer]:
+              - generic [ref=e49]:
+                - img [ref=e51]
+                - text: 话题池
+        - generic [ref=e55]:
+          - generic [ref=e56]:
+            - img [ref=e60]
+            - generic [ref=e63]: 选择热搜
+          - generic [ref=e69]: 加入话题
+          - generic [ref=e75]: 启动采集
+          - generic [ref=e81]: 查看分析
+        - generic [ref=e82]:
+          - generic [ref=e84]:
+            - generic [ref=e87]: 微博热搜候选
+            - img [ref=e92]
+          - generic [ref=e94]:
+            - generic [ref=e95]:
+              - generic [ref=e96]: 手动 Cookie
+              - generic [ref=e97]:
+                - paragraph [ref=e98]: Cookie 仅用于本次热搜请求，不会保存。为空时使用公开页面请求。
+                - textbox "可粘贴微博 Cookie 后刷新热搜" [ref=e100]
+                - button "使用 Cookie 刷新" [disabled]:
+                  - generic:
+                    - img
+                  - generic: 使用 Cookie 刷新
+            - generic [ref=e101]:
+              - generic [ref=e102]: 快捷入口
+              - generic [ref=e104]:
+                - button "管理话题池" [ref=e105] [cursor=pointer]:
+                  - generic [ref=e106]: 管理话题池
+                - button "查看采集任务" [ref=e107] [cursor=pointer]:
+                  - generic [ref=e108]: 查看采集任务
+                - button "进入舆情分析" [ref=e109] [cursor=pointer]:
+                  - generic [ref=e110]: 进入舆情分析

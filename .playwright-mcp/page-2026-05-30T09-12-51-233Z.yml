@@ -1,0 +1,82 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e36]:
+    - complementary [ref=e37]:
+      - generic [ref=e38]: 舆情分析系统
+      - menubar [ref=e39]:
+        - menuitem "工作台" [ref=e40] [cursor=pointer]:
+          - img [ref=e42]
+          - generic [ref=e44]: 工作台
+        - menuitem "话题池" [ref=e45] [cursor=pointer]:
+          - img [ref=e47]
+          - generic [ref=e49]: 话题池
+        - menuitem "采集任务" [ref=e50] [cursor=pointer]:
+          - img [ref=e52]
+          - generic [ref=e54]: 采集任务
+        - menuitem "舆情分析" [ref=e55] [cursor=pointer]:
+          - img [ref=e57]
+          - generic [ref=e59]: 舆情分析
+        - menuitem "总结报告" [ref=e60] [cursor=pointer]:
+          - img [ref=e62]
+          - generic [ref=e64]: 总结报告
+    - generic [ref=e65]:
+      - button "管理员" [ref=e69] [cursor=pointer]:
+        - img [ref=e71]
+        - text: 管理员
+      - main [ref=e73]:
+        - generic [ref=e74]:
+          - generic [ref=e75]:
+            - generic [ref=e76]:
+              - paragraph [ref=e77]: 微博舆情监测
+              - heading "舆情监测工作台" [level=1] [ref=e78]
+              - paragraph [ref=e79]: 从微博热搜选择话题，加入话题池后启动采集，并进入分析与总结流程。
+            - generic [ref=e80]:
+              - button "刷新热搜" [ref=e81] [cursor=pointer]:
+                - generic [ref=e82]:
+                  - img [ref=e84]
+                  - text: 刷新热搜
+              - button "话题池" [ref=e86] [cursor=pointer]:
+                - generic [ref=e87]:
+                  - img [ref=e89]
+                  - text: 话题池
+          - generic [ref=e93]:
+            - generic [ref=e94]:
+              - img [ref=e98]
+              - generic [ref=e101]: 选择热搜
+            - generic [ref=e107]: 加入话题
+            - generic [ref=e113]: 启动采集
+            - generic [ref=e119]: 查看分析
+          - generic [ref=e120]:
+            - generic [ref=e122]:
+              - generic [ref=e124]:
+                - generic [ref=e125]: 微博热搜候选
+                - generic [ref=e127]: 获取失败
+              - generic [ref=e128]:
+                - alert [ref=e129]:
+                  - img [ref=e131]
+                  - generic [ref=e134]: 未解析到微博热搜数据，可尝试填写有效 Cookie 后重试。
+                - generic [ref=e135]:
+                  - img [ref=e137]
+                  - paragraph [ref=e154]: 暂无热搜数据，请刷新或填写 Cookie 后重试
+            - generic [ref=e155]:
+              - generic [ref=e156]:
+                - generic [ref=e157]: 手动 Cookie
+                - generic [ref=e158]:
+                  - paragraph [ref=e159]: Cookie 仅用于本次热搜请求，不会保存。为空时使用公开页面请求。
+                  - textbox "可粘贴微博 Cookie 后刷新热搜" [ref=e161]
+                  - button "使用 Cookie 刷新" [ref=e162] [cursor=pointer]:
+                    - generic [ref=e163]: 使用 Cookie 刷新
+              - generic [ref=e164]:
+                - generic [ref=e165]: 快捷入口
+                - generic [ref=e167]:
+                  - button "管理话题池" [ref=e168] [cursor=pointer]:
+                    - generic [ref=e169]: 管理话题池
+                  - button "查看采集任务" [ref=e170] [cursor=pointer]:
+                    - generic [ref=e171]: 查看采集任务
+                  - button "进入舆情分析" [ref=e172] [cursor=pointer]:
+                    - generic [ref=e173]: 进入舆情分析
+  - alert [ref=e174]:
+    - img [ref=e176]
+    - paragraph [ref=e178]: 登录成功
+  - alert [ref=e179]:
+    - img [ref=e181]
+    - paragraph [ref=e183]: 未解析到微博热搜数据，可尝试填写有效 Cookie 后重试。

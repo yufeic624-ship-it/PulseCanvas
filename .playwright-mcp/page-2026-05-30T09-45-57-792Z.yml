@@ -1,0 +1,102 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e42]:
+    - complementary [ref=e43]:
+      - generic [ref=e44]: 舆情分析系统
+      - menubar [ref=e45]:
+        - menuitem "工作台" [ref=e46] [cursor=pointer]:
+          - img [ref=e48]
+          - generic [ref=e50]: 工作台
+        - menuitem "话题池" [ref=e51] [cursor=pointer]:
+          - img [ref=e53]
+          - generic [ref=e55]: 话题池
+        - menuitem "采集任务" [ref=e56] [cursor=pointer]:
+          - img [ref=e58]
+          - generic [ref=e60]: 采集任务
+        - menuitem "舆情分析" [ref=e61] [cursor=pointer]:
+          - img [ref=e63]
+          - generic [ref=e65]: 舆情分析
+        - menuitem "总结报告" [ref=e66] [cursor=pointer]:
+          - img [ref=e68]
+          - generic [ref=e70]: 总结报告
+        - menuitem "管理员后台" [ref=e71] [cursor=pointer]:
+          - img [ref=e73]
+          - generic [ref=e75]: 管理员后台
+    - generic [ref=e76]:
+      - button "admin（管理员）" [ref=e80] [cursor=pointer]:
+        - img [ref=e82]
+        - text: admin（管理员）
+      - main [ref=e84]:
+        - generic [ref=e86]:
+          - generic [ref=e88]:
+            - generic [ref=e90]:
+              - generic [ref=e91]: 账号管理
+              - button "新增账号" [ref=e92] [cursor=pointer]:
+                - generic [ref=e93]:
+                  - img [ref=e95]
+                  - text: 新增账号
+            - generic [ref=e99]:
+              - table [ref=e101]:
+                - rowgroup [ref=e106]:
+                  - row "账号 身份 操作" [ref=e107]:
+                    - columnheader "账号" [ref=e108]:
+                      - generic [ref=e109]: 账号
+                    - columnheader "身份" [ref=e110]:
+                      - generic [ref=e111]: 身份
+                    - columnheader "操作" [ref=e112]:
+                      - generic [ref=e113]: 操作
+              - table [ref=e118]:
+                - rowgroup [ref=e123]:
+                  - row "admin ADMIN 删除" [ref=e124]:
+                    - cell "admin" [ref=e125]:
+                      - generic [ref=e126]: admin
+                    - cell "ADMIN" [ref=e127]:
+                      - generic [ref=e128]:
+                        - generic:
+                          - generic: ADMIN
+                    - cell "删除" [ref=e129]:
+                      - button "删除" [disabled] [ref=e131]:
+                        - generic [ref=e132]: 删除
+                  - row "user USER 删除" [ref=e133]:
+                    - cell "user" [ref=e134]:
+                      - generic [ref=e135]: user
+                    - cell "USER" [ref=e136]:
+                      - generic [ref=e137]:
+                        - generic:
+                          - generic: USER
+                    - cell "删除" [ref=e138]:
+                      - button "删除" [ref=e140] [cursor=pointer]:
+                        - generic [ref=e141]: 删除
+          - generic [ref=e144]:
+            - generic [ref=e146]:
+              - generic [ref=e147]: 微博 Cookie 池
+              - button "新增 Cookie" [ref=e148] [cursor=pointer]:
+                - generic [ref=e149]:
+                  - img [ref=e151]
+                  - text: 新增 Cookie
+            - generic [ref=e153]:
+              - alert [ref=e154]:
+                - img [ref=e156]
+                - generic [ref=e159]: Cookie 由后端统一调度，普通用户不需要在工作台输入。列表只展示脱敏摘要。
+              - generic [ref=e161]:
+                - table [ref=e163]:
+                  - rowgroup [ref=e171]:
+                    - row "名称 摘要 启用 最近状态 最近信息 操作" [ref=e172]:
+                      - columnheader "名称" [ref=e173]:
+                        - generic [ref=e174]: 名称
+                      - columnheader "摘要" [ref=e175]:
+                        - generic [ref=e176]: 摘要
+                      - columnheader "启用" [ref=e177]:
+                        - generic [ref=e178]: 启用
+                      - columnheader "最近状态" [ref=e179]:
+                        - generic [ref=e180]: 最近状态
+                      - columnheader "最近信息" [ref=e181]:
+                        - generic [ref=e182]: 最近信息
+                      - columnheader "操作" [ref=e183]:
+                        - generic [ref=e184]: 操作
+                - generic [ref=e188]:
+                  - table:
+                    - rowgroup
+                  - generic [ref=e190]: No Data
+  - alert [ref=e192]:
+    - img [ref=e194]
+    - paragraph [ref=e196]: 登录成功

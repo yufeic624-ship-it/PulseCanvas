@@ -1,0 +1,102 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e36]:
+    - complementary [ref=e37]:
+      - generic [ref=e38]: 舆情分析系统
+      - menubar [ref=e39]:
+        - menuitem "工作台" [ref=e40] [cursor=pointer]:
+          - img [ref=e42]
+          - generic [ref=e44]: 工作台
+        - menuitem "话题池" [ref=e45] [cursor=pointer]:
+          - img [ref=e47]
+          - generic [ref=e49]: 话题池
+        - menuitem "采集任务" [ref=e50] [cursor=pointer]:
+          - img [ref=e52]
+          - generic [ref=e54]: 采集任务
+        - menuitem "舆情分析" [ref=e55] [cursor=pointer]:
+          - img [ref=e57]
+          - generic [ref=e59]: 舆情分析
+        - menuitem "总结报告" [ref=e60] [cursor=pointer]:
+          - img [ref=e62]
+          - generic [ref=e64]: 总结报告
+    - generic [ref=e65]:
+      - button "管理员" [ref=e69] [cursor=pointer]:
+        - img [ref=e71]
+        - text: 管理员
+      - main [ref=e73]:
+        - generic [ref=e1121]:
+          - generic [ref=e1123]:
+            - generic [ref=e1124]: 采集任务管理
+            - button "创建任务" [ref=e1125] [cursor=pointer]:
+              - generic [ref=e1126]:
+                - img [ref=e1128]
+                - text: 创建任务
+          - generic [ref=e1130]:
+            - generic [ref=e1132]:
+              - generic [ref=e1133]: 话题
+              - generic [ref=e1136] [cursor=pointer]:
+                - generic:
+                  - combobox "话题" [ref=e1138]
+                  - generic: "#微信几乎把每个人捆绑在线上#"
+                - img [ref=e1141]
+            - generic [ref=e1144]:
+              - table [ref=e1146]:
+                - rowgroup [ref=e1155]:
+                  - row "任务ID 所属话题 状态 开始时间 结束时间 失败原因 操作" [ref=e1156]:
+                    - columnheader "任务ID" [ref=e1157]:
+                      - generic [ref=e1158]: 任务ID
+                    - columnheader "所属话题" [ref=e1159]:
+                      - generic [ref=e1160]: 所属话题
+                    - columnheader "状态" [ref=e1161]:
+                      - generic [ref=e1162]: 状态
+                    - columnheader "开始时间" [ref=e1163]:
+                      - generic [ref=e1164]: 开始时间
+                    - columnheader "结束时间" [ref=e1165]:
+                      - generic [ref=e1166]: 结束时间
+                    - columnheader "失败原因" [ref=e1167]:
+                      - generic [ref=e1168]: 失败原因
+                    - columnheader "操作" [ref=e1169]:
+                      - generic [ref=e1170]: 操作
+              - table [ref=e1175]:
+                - rowgroup [ref=e1184]:
+                  - 'row "5 #微信几乎把每个人捆绑在线上# 失败 2026-05-30T17:17:08.636421 2026-05-30T17:17:09.449982 未抓取到可用微博内容，可填写有效 Cookie 或稍后重试 重试" [ref=e1185]':
+                    - cell "5" [ref=e1186]:
+                      - generic [ref=e1187]: "5"
+                    - cell "#微信几乎把每个人捆绑在线上#" [ref=e1188]:
+                      - generic [ref=e1189]: "#微信几乎把每个人捆绑在线上#"
+                    - cell "失败" [ref=e1190]:
+                      - generic [ref=e1191]:
+                        - generic:
+                          - generic: 失败
+                    - cell "2026-05-30T17:17:08.636421" [ref=e1192]:
+                      - generic [ref=e1193]: 2026-05-30T17:17:08.636421
+                    - cell "2026-05-30T17:17:09.449982" [ref=e1194]:
+                      - generic [ref=e1195]: 2026-05-30T17:17:09.449982
+                    - cell "未抓取到可用微博内容，可填写有效 Cookie 或稍后重试" [ref=e1196]:
+                      - generic [ref=e1197]: 未抓取到可用微博内容，可填写有效 Cookie 或稍后重试
+                    - cell "重试" [ref=e1198]:
+                      - button "重试" [ref=e1200] [cursor=pointer]:
+                        - generic [ref=e1201]: 重试
+            - generic [ref=e1203]:
+              - generic [ref=e1204]: Total 1
+              - generic [ref=e1207] [cursor=pointer]:
+                - generic:
+                  - combobox [ref=e1209]
+                  - generic [ref=e1210]: 10/page
+                - img [ref=e1213]
+              - button "Go to previous page" [disabled] [ref=e1215]:
+                - generic:
+                  - img
+              - list [ref=e1216]:
+                - listitem "page 1" [ref=e1217]: "1"
+              - button "Go to next page" [disabled] [ref=e1218]:
+                - generic:
+                  - img
+              - generic [ref=e1219]:
+                - generic [ref=e1220]: Go to
+                - spinbutton "Page" [ref=e1223]: "1"
+  - alert [ref=e1224]:
+    - img [ref=e1226]
+    - paragraph [ref=e1228]: 已加入话题池
+  - alert [ref=e1229]:
+    - img [ref=e1231]
+    - paragraph [ref=e1233]: 已创建采集任务

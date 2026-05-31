@@ -1,0 +1,11 @@
+- generic [ref=e5]:
+  - heading "微博舆情分析系统" [level=2] [ref=e6]
+  - generic [ref=e7]:
+    - generic [ref=e11]:
+      - img [ref=e14]
+      - textbox "请输入用户名" [ref=e16]
+    - generic [ref=e20]:
+      - img [ref=e23]
+      - textbox "请输入密码" [ref=e26]
+    - button "登录" [ref=e29] [cursor=pointer]:
+      - generic [ref=e30]: 登录

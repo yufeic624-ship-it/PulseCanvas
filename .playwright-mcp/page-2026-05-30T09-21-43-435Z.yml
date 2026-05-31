@@ -1,0 +1,100 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - complementary [ref=e4]:
+      - generic [ref=e5]: 舆情分析系统
+      - menubar [ref=e6]:
+        - menuitem "工作台" [ref=e7] [cursor=pointer]:
+          - img [ref=e9]
+          - generic [ref=e11]: 工作台
+        - menuitem "话题池" [ref=e12] [cursor=pointer]:
+          - img [ref=e14]
+          - generic [ref=e16]: 话题池
+        - menuitem "采集任务" [ref=e17] [cursor=pointer]:
+          - img [ref=e19]
+          - generic [ref=e21]: 采集任务
+        - menuitem "舆情分析" [ref=e22] [cursor=pointer]:
+          - img [ref=e24]
+          - generic [ref=e26]: 舆情分析
+        - menuitem "总结报告" [ref=e27] [cursor=pointer]:
+          - img [ref=e29]
+          - generic [ref=e31]: 总结报告
+    - generic [ref=e32]:
+      - button "管理员" [ref=e36] [cursor=pointer]:
+        - img [ref=e38]
+        - text: 管理员
+      - main [ref=e40]:
+        - generic [ref=e1013]:
+          - generic [ref=e1015]:
+            - generic [ref=e1016]: 采集任务管理
+            - button "创建任务" [ref=e1017] [cursor=pointer]:
+              - generic [ref=e1018]:
+                - img [ref=e1020]
+                - text: 创建任务
+          - generic [ref=e1022]:
+            - generic [ref=e1024]:
+              - generic [ref=e1025]: 话题
+              - generic [ref=e1028] [cursor=pointer]:
+                - generic:
+                  - combobox "话题" [ref=e1030]
+                  - generic: "#D1804次列车被困隧道内超2小时#"
+                - img [ref=e1033]
+            - generic [ref=e1036]:
+              - table [ref=e1038]:
+                - rowgroup [ref=e1047]:
+                  - row "任务ID 所属话题 状态 开始时间 结束时间 失败原因 操作" [ref=e1048]:
+                    - columnheader "任务ID" [ref=e1049]:
+                      - generic [ref=e1050]: 任务ID
+                    - columnheader "所属话题" [ref=e1051]:
+                      - generic [ref=e1052]: 所属话题
+                    - columnheader "状态" [ref=e1053]:
+                      - generic [ref=e1054]: 状态
+                    - columnheader "开始时间" [ref=e1055]:
+                      - generic [ref=e1056]: 开始时间
+                    - columnheader "结束时间" [ref=e1057]:
+                      - generic [ref=e1058]: 结束时间
+                    - columnheader "失败原因" [ref=e1059]:
+                      - generic [ref=e1060]: 失败原因
+                    - columnheader "操作" [ref=e1061]:
+                      - generic [ref=e1062]: 操作
+              - table [ref=e1067]:
+                - rowgroup [ref=e1076]:
+                  - 'row "6 #D1804次列车被困隧道内超2小时# 成功 2026-05-30T17:21:41.457052 2026-05-30T17:21:42.344799 已抓取 30 条微博内容" [ref=e1077]':
+                    - cell "6" [ref=e1078]:
+                      - generic [ref=e1079]: "6"
+                    - cell "#D1804次列车被困隧道内超2小时#" [ref=e1080]:
+                      - generic [ref=e1081]: "#D1804次列车被困隧道内超2小时#"
+                    - cell "成功" [ref=e1082]:
+                      - generic [ref=e1083]:
+                        - generic:
+                          - generic: 成功
+                    - cell "2026-05-30T17:21:41.457052" [ref=e1084]:
+                      - generic [ref=e1085]: 2026-05-30T17:21:41.457052
+                    - cell "2026-05-30T17:21:42.344799" [ref=e1086]:
+                      - generic [ref=e1087]: 2026-05-30T17:21:42.344799
+                    - cell "已抓取 30 条微博内容" [ref=e1088]:
+                      - generic [ref=e1089]: 已抓取 30 条微博内容
+                    - cell [ref=e1090]
+            - generic [ref=e1092]:
+              - generic [ref=e1093]: Total 1
+              - generic [ref=e1096] [cursor=pointer]:
+                - generic:
+                  - combobox [ref=e1098]
+                  - generic [ref=e1099]: 10/page
+                - img [ref=e1102]
+              - button "Go to previous page" [disabled] [ref=e1104]:
+                - generic:
+                  - img
+              - list [ref=e1105]:
+                - listitem "page 1" [ref=e1106]: "1"
+              - button "Go to next page" [disabled] [ref=e1107]:
+                - generic:
+                  - img
+              - generic [ref=e1108]:
+                - generic [ref=e1109]: Go to
+                - spinbutton "Page" [ref=e1112]: "1"
+  - alert [ref=e1113]:
+    - img [ref=e1115]
+    - paragraph [ref=e1117]: 已加入话题池
+  - alert [ref=e1118]:
+    - img [ref=e1120]
+    - paragraph [ref=e1122]: 已创建采集任务

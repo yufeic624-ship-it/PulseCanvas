@@ -1,0 +1,119 @@
+[   38218ms] [WARNING] ElementPlusError: [el-radio] [API] label act as value is about to be deprecated in version 3.0.0, please use value instead.
+For more detail, please visit: https://element-plus.org/en-US/component/radio.html
+
+    at debugWarn (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085:37)
+    at watch.immediate (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10179:14)
+    at callWithErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2372:19)
+    at callWithAsyncErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2379:17)
+    at baseWatchOptions.call (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3064:47)
+    at job (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2102:18)
+    at watch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2137:7)
+    at doWatch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3092:23)
+    at watch2 (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3025:10)
+    at useDeprecated (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10178:3) @ http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085
+[   38220ms] [WARNING] ElementPlusError: [el-radio] [API] label act as value is about to be deprecated in version 3.0.0, please use value instead.
+For more detail, please visit: https://element-plus.org/en-US/component/radio.html
+
+    at debugWarn (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085:37)
+    at watch.immediate (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10179:14)
+    at callWithErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2372:19)
+    at callWithAsyncErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2379:17)
+    at baseWatchOptions.call (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3064:47)
+    at job (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2102:18)
+    at watch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2137:7)
+    at doWatch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3092:23)
+    at watch2 (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3025:10)
+    at useDeprecated (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10178:3) @ http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085
+[   38221ms] [WARNING] ElementPlusError: [el-radio] [API] label act as value is about to be deprecated in version 3.0.0, please use value instead.
+For more detail, please visit: https://element-plus.org/en-US/component/radio.html
+
+    at debugWarn (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085:37)
+    at watch.immediate (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10179:14)
+    at callWithErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2372:19)
+    at callWithAsyncErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2379:17)
+    at baseWatchOptions.call (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3064:47)
+    at job (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2102:18)
+    at watch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2137:7)
+    at doWatch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3092:23)
+    at watch2 (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3025:10)
+    at useDeprecated (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10178:3) @ http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085
+[   38221ms] [WARNING] ElementPlusError: [el-radio] [API] label act as value is about to be deprecated in version 3.0.0, please use value instead.
+For more detail, please visit: https://element-plus.org/en-US/component/radio.html
+
+    at debugWarn (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085:37)
+    at watch.immediate (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10179:14)
+    at callWithErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2372:19)
+    at callWithAsyncErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2379:17)
+    at baseWatchOptions.call (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3064:47)
+    at job (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2102:18)
+    at watch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2137:7)
+    at doWatch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3092:23)
+    at watch2 (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3025:10)
+    at useDeprecated (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10178:3) @ http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085
+[   38289ms] [ERROR] [ECharts] Component xAxis is used but not imported.
+import { GridComponent } from 'echarts/components';
+echarts.use([GridComponent]); @ http://127.0.0.1:3000/node_modules/.vite/deps/chunk-63SKKTS5.js?v=b6ab1da9:603
+[   38301ms] Error: xAxis "0" not found
+    at cartesian2d (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-7JZDKCMA.js?v=b6ab1da9:283:15)
+    at getCoordSysInfoBySeries (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-7JZDKCMA.js?v=b6ab1da9:273:5)
+    at createSeriesData (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-7JZDKCMA.js?v=b6ab1da9:422:22)
+    at LineSeriesModel2.getInitialData (http://127.0.0.1:3000/node_modules/.vite/deps/echarts_charts.js?v=b6ab1da9:232:14)
+    at SeriesModel2.init (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-63SKKTS5.js?v=b6ab1da9:9138:23)
+    at GlobalModel2.<anonymous> (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-63SKKTS5.js?v=b6ab1da9:10081:30)
+    at Array.forEach (<anonymous>)
+    at each (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-3MIRO6KN.js?v=b6ab1da9:320:9)
+    at GlobalModel2.visitComponent (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-63SKKTS5.js?v=b6ab1da9:10025:9)
+    at entity.topologicalTravel (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-63SKKTS5.js?v=b6ab1da9:7100:18)
+[   38313ms] [ERROR] [ECharts] `setOption` should not be called during main process. @ http://127.0.0.1:3000/node_modules/.vite/deps/chunk-63SKKTS5.js?v=b6ab1da9:603
+[   56714ms] [WARNING] ElementPlusError: [el-radio] [API] label act as value is about to be deprecated in version 3.0.0, please use value instead.
+For more detail, please visit: https://element-plus.org/en-US/component/radio.html
+
+    at debugWarn (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085:37)
+    at watch.immediate (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10179:14)
+    at callWithErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2372:19)
+    at callWithAsyncErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2379:17)
+    at baseWatchOptions.call (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3064:47)
+    at job (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2102:18)
+    at watch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2137:7)
+    at doWatch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3092:23)
+    at watch2 (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3025:10)
+    at useDeprecated (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10178:3) @ http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085
+[   56715ms] [WARNING] ElementPlusError: [el-radio] [API] label act as value is about to be deprecated in version 3.0.0, please use value instead.
+For more detail, please visit: https://element-plus.org/en-US/component/radio.html
+
+    at debugWarn (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085:37)
+    at watch.immediate (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10179:14)
+    at callWithErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2372:19)
+    at callWithAsyncErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2379:17)
+    at baseWatchOptions.call (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3064:47)
+    at job (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2102:18)
+    at watch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2137:7)
+    at doWatch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3092:23)
+    at watch2 (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3025:10)
+    at useDeprecated (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10178:3) @ http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085
+[   56716ms] [WARNING] ElementPlusError: [el-radio] [API] label act as value is about to be deprecated in version 3.0.0, please use value instead.
+For more detail, please visit: https://element-plus.org/en-US/component/radio.html
+
+    at debugWarn (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085:37)
+    at watch.immediate (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10179:14)
+    at callWithErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2372:19)
+    at callWithAsyncErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2379:17)
+    at baseWatchOptions.call (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3064:47)
+    at job (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2102:18)
+    at watch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2137:7)
+    at doWatch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3092:23)
+    at watch2 (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3025:10)
+    at useDeprecated (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10178:3) @ http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085
+[   56716ms] [WARNING] ElementPlusError: [el-radio] [API] label act as value is about to be deprecated in version 3.0.0, please use value instead.
+For more detail, please visit: https://element-plus.org/en-US/component/radio.html
+
+    at debugWarn (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085:37)
+    at watch.immediate (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10179:14)
+    at callWithErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2372:19)
+    at callWithAsyncErrorHandling (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2379:17)
+    at baseWatchOptions.call (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3064:47)
+    at job (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2102:18)
+    at watch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:2137:7)
+    at doWatch (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3092:23)
+    at watch2 (http://127.0.0.1:3000/node_modules/.vite/deps/chunk-UC4PQXLF.js?v=b6ab1da9:3025:10)
+    at useDeprecated (http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:10178:3) @ http://127.0.0.1:3000/node_modules/.vite/deps/element-plus.js?v=b6ab1da9:9085

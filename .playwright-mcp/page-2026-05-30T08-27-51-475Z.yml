@@ -1,0 +1,97 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]: 舆情分析系统
+    - menubar [ref=e6]:
+      - menuitem "工作台" [ref=e7] [cursor=pointer]:
+        - img [ref=e9]
+        - generic [ref=e11]: 工作台
+      - menuitem "话题池" [ref=e12] [cursor=pointer]:
+        - img [ref=e14]
+        - generic [ref=e16]: 话题池
+      - menuitem "采集任务" [ref=e17] [cursor=pointer]:
+        - img [ref=e19]
+        - generic [ref=e21]: 采集任务
+      - menuitem "舆情分析" [ref=e22] [cursor=pointer]:
+        - img [ref=e24]
+        - generic [ref=e26]: 舆情分析
+      - menuitem "总结报告" [ref=e27] [cursor=pointer]:
+        - img [ref=e29]
+        - generic [ref=e31]: 总结报告
+  - generic [ref=e32]:
+    - button "管理员" [ref=e36] [cursor=pointer]:
+      - img [ref=e38]
+      - text: 管理员
+    - main [ref=e40]:
+      - generic [ref=e42]:
+        - generic [ref=e44]:
+          - generic [ref=e45]: 采集任务管理
+          - button "创建任务" [ref=e46] [cursor=pointer]:
+            - generic [ref=e47]:
+              - img [ref=e49]
+              - text: 创建任务
+        - generic [ref=e51]:
+          - generic [ref=e53]:
+            - generic [ref=e54]: 话题
+            - generic [ref=e57] [cursor=pointer]:
+              - generic:
+                - combobox "话题" [ref=e59]
+                - generic: "#接口测试话题#"
+              - img [ref=e62]
+          - generic [ref=e64]:
+            - generic [ref=e65]:
+              - table [ref=e67]:
+                - rowgroup [ref=e76]:
+                  - row "任务ID 所属话题 状态 开始时间 结束时间 失败原因 操作" [ref=e77]:
+                    - columnheader "任务ID" [ref=e78]:
+                      - generic [ref=e79]: 任务ID
+                    - columnheader "所属话题" [ref=e80]:
+                      - generic [ref=e81]: 所属话题
+                    - columnheader "状态" [ref=e82]:
+                      - generic [ref=e83]: 状态
+                    - columnheader "开始时间" [ref=e84]:
+                      - generic [ref=e85]: 开始时间
+                    - columnheader "结束时间" [ref=e86]:
+                      - generic [ref=e87]: 结束时间
+                    - columnheader "失败原因" [ref=e88]:
+                      - generic [ref=e89]: 失败原因
+                    - columnheader "操作" [ref=e90]:
+                      - generic [ref=e91]: 操作
+              - table [ref=e96]:
+                - rowgroup [ref=e105]:
+                  - 'row "2 #接口测试话题# 失败 2026-05-30T16:23:41.118215 2026-05-30T16:23:41.280763 未抓取到可用微博内容，可填写有效 Cookie 或稍后重试 重试" [ref=e106]':
+                    - cell "2" [ref=e107]:
+                      - generic [ref=e108]: "2"
+                    - cell "#接口测试话题#" [ref=e109]:
+                      - generic [ref=e110]: "#接口测试话题#"
+                    - cell "失败" [ref=e111]:
+                      - generic [ref=e112]:
+                        - generic:
+                          - generic: 失败
+                    - cell "2026-05-30T16:23:41.118215" [ref=e113]:
+                      - generic [ref=e114]: 2026-05-30T16:23:41.118215
+                    - cell "2026-05-30T16:23:41.280763" [ref=e115]:
+                      - generic [ref=e116]: 2026-05-30T16:23:41.280763
+                    - cell "未抓取到可用微博内容，可填写有效 Cookie 或稍后重试" [ref=e117]:
+                      - generic [ref=e118]: 未抓取到可用微博内容，可填写有效 Cookie 或稍后重试
+                    - cell "重试" [ref=e119]:
+                      - button "重试" [ref=e121] [cursor=pointer]:
+                        - generic [ref=e122]: 重试
+            - img [ref=e126]
+          - generic [ref=e128]:
+            - generic [ref=e129]: Total 1
+            - generic [ref=e132] [cursor=pointer]:
+              - generic:
+                - combobox [ref=e134]
+                - generic [ref=e135]: 10/page
+              - img [ref=e138]
+            - button "Go to previous page" [disabled] [ref=e140]:
+              - generic:
+                - img
+            - list [ref=e141]:
+              - listitem "page 1" [ref=e142]: "1"
+            - button "Go to next page" [disabled] [ref=e143]:
+              - generic:
+                - img
+            - generic [ref=e144]:
+              - generic [ref=e145]: Go to
+              - spinbutton "Page" [ref=e148]: "1"

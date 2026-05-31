@@ -1,0 +1,73 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]: 舆情分析系统
+    - menubar [ref=e6]:
+      - menuitem "工作台" [ref=e7] [cursor=pointer]:
+        - img [ref=e9]
+        - generic [ref=e11]: 工作台
+      - menuitem "话题池" [ref=e12] [cursor=pointer]:
+        - img [ref=e14]
+        - generic [ref=e16]: 话题池
+      - menuitem "采集任务" [ref=e17] [cursor=pointer]:
+        - img [ref=e19]
+        - generic [ref=e21]: 采集任务
+      - menuitem "舆情分析" [ref=e22] [cursor=pointer]:
+        - img [ref=e24]
+        - generic [ref=e26]: 舆情分析
+      - menuitem "总结报告" [ref=e27] [cursor=pointer]:
+        - img [ref=e29]
+        - generic [ref=e31]: 总结报告
+  - generic [ref=e32]:
+    - button "管理员" [ref=e36] [cursor=pointer]:
+      - img [ref=e38]
+      - text: 管理员
+    - main [ref=e40]:
+      - generic [ref=e42]:
+        - generic [ref=e44]:
+          - generic [ref=e45]:
+            - heading "#接口测试话题#" [level=2] [ref=e46]
+            - paragraph [ref=e47]: 接口测试话题
+          - generic [ref=e48]:
+            - button "微博话题" [ref=e49] [cursor=pointer]:
+              - generic [ref=e50]:
+                - img [ref=e52]
+                - text: 微博话题
+            - button "查看分析" [ref=e54] [cursor=pointer]:
+              - generic [ref=e55]: 查看分析
+        - generic [ref=e56]:
+          - generic [ref=e57]:
+            - generic [ref=e59]:
+              - generic [ref=e60]: 总评论数
+              - strong [ref=e61]: "0"
+            - generic [ref=e63]:
+              - generic [ref=e64]: 正面
+              - strong [ref=e65]: "0"
+            - generic [ref=e67]:
+              - generic [ref=e68]: 中性
+              - strong [ref=e69]: "0"
+            - generic [ref=e71]:
+              - generic [ref=e72]: 负面
+              - strong [ref=e73]: "0"
+          - generic [ref=e74]:
+            - generic [ref=e75]: 趋势摘要
+            - paragraph [ref=e77]: 暂无趋势数据。
+          - generic [ref=e78]:
+            - generic [ref=e79]: 代表评论
+            - generic [ref=e81]:
+              - generic [ref=e82]:
+                - table [ref=e84]:
+                  - rowgroup [ref=e90]:
+                    - row "内容 发布时间 情感 链接" [ref=e91]:
+                      - columnheader "内容" [ref=e92]:
+                        - generic [ref=e93]: 内容
+                      - columnheader "发布时间" [ref=e94]:
+                        - generic [ref=e95]: 发布时间
+                      - columnheader "情感" [ref=e96]:
+                        - generic [ref=e97]: 情感
+                      - columnheader "链接" [ref=e98]:
+                        - generic [ref=e99]: 链接
+                - generic [ref=e103]:
+                  - table:
+                    - rowgroup
+                  - generic [ref=e105]: No Data
+              - img [ref=e109]

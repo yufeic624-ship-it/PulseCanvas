@@ -1,0 +1,35 @@
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]: 舆情分析系统
+    - menubar [ref=e6]:
+      - menuitem "工作台" [ref=e7] [cursor=pointer]:
+        - img [ref=e9]
+        - generic [ref=e11]: 工作台
+      - menuitem "话题池" [ref=e12] [cursor=pointer]:
+        - img [ref=e14]
+        - generic [ref=e16]: 话题池
+      - menuitem "采集任务" [ref=e17] [cursor=pointer]:
+        - img [ref=e19]
+        - generic [ref=e21]: 采集任务
+      - menuitem "舆情分析" [ref=e22] [cursor=pointer]:
+        - img [ref=e24]
+        - generic [ref=e26]: 舆情分析
+      - menuitem "总结报告" [ref=e27] [cursor=pointer]:
+        - img [ref=e29]
+        - generic [ref=e31]: 总结报告
+  - generic [ref=e32]:
+    - button "管理员" [ref=e36] [cursor=pointer]:
+      - img [ref=e38]
+      - text: 管理员
+    - main [ref=e40]:
+      - generic [ref=e41]:
+        - generic [ref=e45]:
+          - generic [ref=e46]: 选择话题
+          - generic [ref=e49] [cursor=pointer]:
+            - generic:
+              - combobox "选择话题" [ref=e51]
+              - generic [ref=e52]: 请选择话题
+            - img [ref=e55]
+        - generic [ref=e57]:
+          - img [ref=e59]
+          - paragraph [ref=e76]: 请选择话题查看数据
