@@ -16,13 +16,13 @@
     <section class="hero-section">
       <div class="hero-title">
         <p class="eyebrow">PulseCanvas Public Opinion Workflow</p>
-        <h1>舆情画布，让热点发现、情感研判与报告生成自然流转</h1>
+        <h1><span>舆情画布</span>，让热点发现自然流转</h1>
       </div>
 
       <div class="hero-grid">
         <div class="hero-copy-panel">
           <span class="hero-kicker">微博舆情全流程画布</span>
-          <h2>从热搜进入工作流，把评论、趋势、风险和结论放回同一张画布。</h2>
+          <h2>从微博热搜进入分析工作流，把评论、趋势、风险和结论收束到同一张可追踪画布。</h2>
           <p>
             面向品牌监测、公共事件研判和风险预警，将选题、采集、分析、洞察和报告串成清晰路径。
           </p>
@@ -416,11 +416,18 @@ onBeforeUnmount(() => {
 }
 
 .hero-title h1 {
-  max-width: 1080px;
+  max-width: 920px;
   margin: 0 auto;
-  font-size: clamp(48px, 7vw, 92px);
-  line-height: 1.02;
+  color: #111827;
+  font-family: Inter, 'HarmonyOS Sans SC', MiSans, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 800;
+  line-height: 1.08;
   letter-spacing: 0;
+}
+
+.hero-title h1 span {
+  color: #18a0fb;
 }
 
 .hero-grid {
@@ -451,8 +458,11 @@ onBeforeUnmount(() => {
 
 .hero-copy-panel h2 {
   margin: 20px 0 0;
-  font-size: clamp(28px, 3.6vw, 44px);
-  line-height: 1.12;
+  color: #374151;
+  font-family: Inter, 'HarmonyOS Sans SC', MiSans, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: clamp(22px, 2.8vw, 34px);
+  font-weight: 600;
+  line-height: 1.28;
   letter-spacing: 0;
 }
 
@@ -1065,11 +1075,16 @@ onBeforeUnmount(() => {
   }
 
   .hero-title h1 {
-    font-size: clamp(40px, 12vw, 68px);
+    font-size: clamp(36px, 10vw, 56px);
+    line-height: 1.1;
   }
 
   .hero-copy-panel {
     padding: 22px;
+  }
+
+  .hero-copy-panel h2 {
+    font-size: clamp(22px, 7vw, 30px);
   }
 
   .analysis-canvas {
