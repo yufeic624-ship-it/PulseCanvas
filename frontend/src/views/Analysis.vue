@@ -36,25 +36,21 @@
           <strong>{{ topics.find(item => item.id === selectedTopicId)?.topicName || '当前话题' }}</strong>
         </div>
 
-        <div class="stat-strip">
-          <div class="stat-card">
-            <div class="stat-title">总评论数</div>
-            <div class="stat-value">{{ summary.total || 0 }}</div>
-          </div>
-          <div class="stat-card positive">
-            <div class="stat-title">正面评论</div>
-            <div class="stat-value">{{ summary.positive || 0 }}</div>
-            <div class="stat-percent">{{ getPercent(summary.positive, summary.total) }}%</div>
-          </div>
-          <div class="stat-card neutral">
-            <div class="stat-title">中性评论</div>
-            <div class="stat-value">{{ summary.neutral || 0 }}</div>
-            <div class="stat-percent">{{ getPercent(summary.neutral, summary.total) }}%</div>
-          </div>
-          <div class="stat-card negative">
-            <div class="stat-title">负面评论</div>
-            <div class="stat-value">{{ summary.negative || 0 }}</div>
-            <div class="stat-percent">{{ getPercent(summary.negative, summary.total) }}%</div>
+        <div class="summary-bars">
+          <div
+            v-for="item in summaryBars"
+            :key="item.label"
+            class="summary-bar"
+            :class="item.tone"
+          >
+            <div class="summary-bar-meta">
+              <span>{{ item.label }}</span>
+              <strong>{{ item.value }}</strong>
+              <em v-if="item.percent !== null">{{ item.percent }}%</em>
+            </div>
+            <div class="summary-bar-track">
+              <i :style="{ width: item.width }" />
+            </div>
           </div>
         </div>
 
@@ -99,50 +95,47 @@
 
           <section class="canvas-panel comment-panel">
             <div class="card-header">
-            <span>评论列表</span>
-            <el-radio-group v-model="sentimentFilter" @change="loadComments">
-              <el-radio-button label="">全部</el-radio-button>
-              <el-radio-button label="正面">正面</el-radio-button>
-              <el-radio-button label="中性">中性</el-radio-button>
-              <el-radio-button label="负面">负面</el-radio-button>
-              <el-radio-button label="risk">风险评论</el-radio-button>
-            </el-radio-group>
-          </div>
+              <span>评论弹幕</span>
+              <el-radio-group v-model="sentimentFilter" @change="loadComments">
+                <el-radio-button label="">全部</el-radio-button>
+                <el-radio-button label="正面">正面</el-radio-button>
+                <el-radio-button label="中性">中性</el-radio-button>
+                <el-radio-button label="负面">负面</el-radio-button>
+                <el-radio-button label="risk">风险评论</el-radio-button>
+              </el-radio-group>
+            </div>
 
-            <el-table :data="comments" v-loading="commentLoading" border stripe>
-          <el-table-column prop="cleanContent" label="评论内容" min-width="400" show-overflow-tooltip />
-          <el-table-column prop="publishTime" label="发布时间" width="180" />
-          <el-table-column prop="likeCount" label="点赞" width="90">
-            <template #default="{ row }">
-              {{ row.likeCount || 0 }}
-            </template>
-          </el-table-column>
-          <el-table-column prop="sentimentLabel" label="情感标签" width="120">
-            <template #default="{ row }">
-              <el-tag :type="getSentimentType(row.sentimentLabel)">
-                {{ row.sentimentLabel }}
-              </el-tag>
-            </template>
-          </el-table-column>
-          <el-table-column label="帖子链接" width="110">
-            <template #default="{ row }">
-              <el-button link type="primary" :disabled="!row.postUrl" @click="openPost(row)">
-                打开帖子
-              </el-button>
-            </template>
-          </el-table-column>
-        </el-table>
+            <div class="barrage-stage" v-loading="commentLoading">
+              <button
+                v-for="(comment, index) in comments"
+                :key="comment.id || `${index}-${comment.cleanContent}`"
+                type="button"
+                class="barrage-item"
+                :class="[getSentimentClass(comment.sentimentLabel), { disabled: !comment.postUrl }]"
+                :disabled="!comment.postUrl"
+                :style="getBarrageStyle(index)"
+                :title="comment.cleanContent"
+                @click="openPost(comment)"
+              >
+                {{ getBarrageText(comment.cleanContent) }}
+              </button>
+              <el-empty
+                v-if="!commentLoading && comments.length === 0"
+                description="暂无评论弹幕"
+                :image-size="60"
+              />
+            </div>
 
             <el-pagination
-          v-model:current-page="currentPage"
-          v-model:page-size="pageSize"
-          :total="commentTotal"
-          :page-sizes="[10, 20, 50]"
-          layout="total, sizes, prev, pager, next, jumper"
-          @size-change="loadComments"
-          @current-change="loadComments"
-          style="margin-top: 20px; justify-content: flex-end"
-        />
+              v-model:current-page="currentPage"
+              v-model:page-size="pageSize"
+              :total="commentTotal"
+              :page-sizes="[10, 20, 50]"
+              layout="total, sizes, prev, pager, next, jumper"
+              @size-change="loadComments"
+              @current-change="loadComments"
+              style="margin-top: 16px; justify-content: flex-end"
+            />
           </section>
         </div>
       </section>
@@ -184,6 +177,27 @@ const commentTotal = ref(0)
 const sentimentFilter = ref('')
 const trendData = ref([])
 const report = ref({})
+
+const summaryBars = computed(() => {
+  const total = Number(summary.total || 0)
+  const maxValue = Math.max(total, summary.positive || 0, summary.neutral || 0, summary.negative || 0, 1)
+  const buildItem = (label, value, tone, showPercent = true) => {
+    const safeValue = Number(value || 0)
+    return {
+      label,
+      value: safeValue,
+      tone,
+      percent: showPercent && total ? getPercent(safeValue, total) : null,
+      width: `${Math.max(4, Math.min(100, (safeValue / maxValue) * 100))}%`
+    }
+  }
+  return [
+    buildItem('总评论数', total, 'total', false),
+    buildItem('正面评论', summary.positive, 'positive'),
+    buildItem('中性评论', summary.neutral, 'neutral'),
+    buildItem('负面评论', summary.negative, 'negative')
+  ]
+})
 
 // 加载话题列表
 const loadTopics = async () => {
@@ -271,6 +285,28 @@ const openPost = (row) => {
   if (row.postUrl) {
     window.open(row.postUrl, '_blank')
   }
+}
+
+const getBarrageText = (text = '') => {
+  return String(text || '暂无内容').trim().slice(0, 10)
+}
+
+const getBarrageStyle = (index) => {
+  const lane = index % 5
+  return {
+    top: `${18 + lane * 34}px`,
+    animationDelay: `${index * 0.9}s`,
+    animationDuration: `${16 + (index % 4) * 2}s`
+  }
+}
+
+const getSentimentClass = (label) => {
+  const map = {
+    '正面': 'positive',
+    '中性': 'neutral',
+    '负面': 'negative'
+  }
+  return map[label] || 'neutral'
 }
 
 const selectTopic = async (topicId) => {
@@ -520,56 +556,93 @@ onMounted(async () => {
   font-size: 22px;
 }
 
-.stat-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
 }
 
-.stat-card {
-  min-height: 118px;
-  padding: 18px;
-  border: 1px solid rgba(17, 24, 39, 0.1);
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: 4px 5px 0 rgba(17, 24, 39, 0.05);
+.summary-bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
-.stat-title {
-  font-size: 14px;
+.summary-bar {
+  min-width: 0;
+  padding: 10px 12px;
+  border-left: 4px solid #18a0fb;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.summary-bar.positive {
+  border-left-color: #1bc47d;
+}
+
+.summary-bar.neutral {
+  border-left-color: #a3aab8;
+}
+
+.summary-bar.negative {
+  border-left-color: #f24e1e;
+}
+
+.summary-bar-meta {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.summary-bar-meta span {
+  overflow: hidden;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary-bar-meta strong {
+  color: #111827;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.summary-bar-meta em {
   color: #909399;
-  margin-bottom: 10px;
+  font-size: 12px;
+  font-style: normal;
 }
 
-.stat-value {
-  font-size: 32px;
-  font-weight: bold;
-  color: #303133;
+.summary-bar-track {
+  overflow: hidden;
+  height: 7px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.08);
 }
 
-.stat-percent {
-  font-size: 14px;
-  color: #606266;
-  margin-top: 5px;
+.summary-bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #18a0fb;
 }
 
-.positive .stat-value {
-  color: #67c23a;
+.summary-bar.positive .summary-bar-track i {
+  background: #1bc47d;
 }
 
-.neutral .stat-value {
-  color: #909399;
+.summary-bar.neutral .summary-bar-track i {
+  background: #a3aab8;
 }
 
-.negative .stat-value {
-  color: #f56c6c;
+.summary-bar.negative .summary-bar-track i {
+  background: #f24e1e;
 }
 
 .canvas-grid {
@@ -580,11 +653,10 @@ onMounted(async () => {
 
 .canvas-panel {
   min-width: 0;
-  padding: 18px;
-  border: 1px solid rgba(17, 24, 39, 0.1);
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 5px 7px 0 rgba(17, 24, 39, 0.05);
+  padding: 6px 4px 18px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .canvas-panel.wide {
@@ -593,6 +665,7 @@ onMounted(async () => {
 
 .comment-panel {
   grid-column: 1 / -1;
+  min-height: 260px;
 }
 
 .panel-header {
@@ -606,7 +679,7 @@ onMounted(async () => {
 }
 
 .chart-box {
-  height: 320px;
+  height: 300px;
 }
 
 .keyword-list {
@@ -629,12 +702,76 @@ onMounted(async () => {
   margin: 0;
 }
 
+.barrage-stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 210px;
+  border-top: 1px dashed rgba(17, 24, 39, 0.14);
+  border-bottom: 1px dashed rgba(17, 24, 39, 0.14);
+}
+
+.barrage-stage:hover .barrage-item {
+  animation-play-state: paused;
+}
+
+.barrage-item {
+  position: absolute;
+  left: 0;
+  max-width: 160px;
+  padding: 6px 12px;
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  border-radius: 999px;
+  background: #fff;
+  color: #111827;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 3px 4px 0 rgba(17, 24, 39, 0.05);
+  animation-name: barrage-flow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.barrage-item.positive {
+  border-color: rgba(27, 196, 125, 0.45);
+  color: #128a5a;
+}
+
+.barrage-item.neutral {
+  border-color: rgba(163, 170, 184, 0.55);
+  color: #606266;
+}
+
+.barrage-item.negative {
+  border-color: rgba(242, 78, 30, 0.45);
+  color: #c93612;
+}
+
+.barrage-item.disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.barrage-item:hover:not(.disabled) {
+  transform: translateY(-2px);
+}
+
 @keyframes topic-scroll {
   from {
     transform: translateX(0);
   }
   to {
     transform: translateX(-120px);
+  }
+}
+
+@keyframes barrage-flow {
+  from {
+    transform: translateX(-180px);
+  }
+  to {
+    transform: translateX(calc(100vw - 120px));
   }
 }
 
@@ -648,9 +785,14 @@ onMounted(async () => {
     justify-content: flex-start;
   }
 
-  .stat-strip,
+  .summary-bars,
   .canvas-grid {
     grid-template-columns: 1fr;
+  }
+
+  .card-header {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .topic-chip {

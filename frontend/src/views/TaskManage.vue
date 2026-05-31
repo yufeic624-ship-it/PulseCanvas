@@ -12,28 +12,15 @@
           </span>
         </div>
       </div>
-      <div class="hero-actions">
-        <el-button type="primary" @click="showCreateDialog">
-          <el-icon><Plus /></el-icon>
-          创建任务
-        </el-button>
-      </div>
     </section>
 
-    <el-card>
-      <template #header>
-        <div class="card-header">
-          <span>任务明细</span>
-          <el-button type="primary" @click="showCreateDialog">
-            <el-icon><Plus /></el-icon>
-            创建任务
-          </el-button>
+    <section class="task-pool" v-loading="loading">
+      <div class="pool-toolbar">
+        <div>
+          <span>Collection Pool Canvas</span>
+          <strong>每个采集任务都是一块可追踪浮板</strong>
         </div>
-      </template>
-
-      <!-- 筛选栏 -->
-      <el-form :inline="true" class="filter-form">
-        <el-form-item label="话题">
+        <div class="pool-actions">
           <el-select v-model="filterTopicId" placeholder="全部话题" clearable @change="loadTasks">
             <el-option label="全部" :value="null" />
             <el-option
@@ -43,8 +30,12 @@
               :value="topic.id"
             />
           </el-select>
-        </el-form-item>
-      </el-form>
+          <el-button type="primary" @click="showCreateDialog">
+            <el-icon><Plus /></el-icon>
+            创建任务
+          </el-button>
+        </div>
+      </div>
 
       <div class="batch-bar">
         <span>已选择 {{ selectedTasks.length }} 个任务</span>
@@ -66,73 +57,103 @@
         </div>
       </div>
 
-      <!-- 任务列表 -->
-      <el-table :data="tasks" v-loading="loading" border stripe @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="48" />
-        <el-table-column prop="id" label="任务ID" width="100" />
-        <el-table-column prop="topicName" label="所属话题" min-width="200" />
-        <el-table-column v-if="isAdmin" label="所属账号" width="160">
-          <template #default="{ row }">
-            {{ row.creatorUsername }}
-            <el-tag size="small" :type="row.creatorRole === 'ADMIN' ? 'danger' : 'success'">
-              {{ row.creatorRole }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="status" label="状态" width="120">
-          <template #default="{ row }">
-            <el-tag :type="getStatusType(row.status)">
-              {{ getStatusText(row.status) }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column label="采集进度" min-width="260">
-          <template #default="{ row }">
-            <div class="progress-cell">
+      <el-empty v-if="!loading && tasks.length === 0" description="暂无采集任务" />
+
+      <div v-else class="task-pool-canvas">
+        <article
+          v-for="task in tasks"
+          :key="task.id"
+          class="task-float-card"
+          :class="{ expanded: expandedTaskId === task.id, selected: isTaskSelected(task) }"
+          @click="toggleExpand(task)"
+        >
+          <el-checkbox
+            class="task-check"
+            :model-value="isTaskSelected(task)"
+            @click.stop
+            @change="checked => toggleTaskSelection(task, checked)"
+          />
+
+          <div class="task-card-head">
+            <span class="task-id">Task #{{ task.id }}</span>
+            <button
+              type="button"
+              class="status-pill"
+              :class="getStatusClass(task.status)"
+              @click.stop="toggleExpand(task)"
+            >
+              {{ getStatusText(task.status) }}
+            </button>
+          </div>
+
+          <div class="task-card-main">
+            <h3>{{ task.topicName || '未命名话题' }}</h3>
+            <div class="task-progress">
               <el-progress
-                :percentage="normalizeProgress(row.progressPercent, row.status)"
-                :status="getProgressStatus(row.status)"
+                :percentage="normalizeProgress(task.progressPercent, task.status)"
+                :status="getProgressStatus(task.status)"
                 :stroke-width="10"
               />
               <div class="progress-meta">
-                <span>已解析 {{ row.crawledCount || 0 }} 条</span>
-                <span v-if="row.progressMessage">{{ row.progressMessage }}</span>
+                <span>已解析 {{ task.crawledCount || 0 }} 条</span>
+                <span>{{ task.progressMessage || '等待进度更新' }}</span>
               </div>
             </div>
-          </template>
-        </el-table-column>
-        <el-table-column prop="startTime" label="开始时间" width="180" />
-        <el-table-column prop="endTime" label="结束时间" width="180" />
-        <el-table-column prop="errorMsg" label="失败原因" min-width="200" show-overflow-tooltip />
-        <el-table-column label="操作" width="180" fixed="right">
-          <template #default="{ row }">
-            <el-button
-              v-if="['pending', 'running', 'stopping'].includes(row.status)"
-              type="danger"
-              size="small"
-              plain
-              @click="handleStop(row)"
-            >
-              停止
-            </el-button>
-            <el-button
-              v-if="row.status === 'failed'"
-              type="warning"
-              size="small"
-              @click="handleRetry(row)"
-            >
-              重试
-            </el-button>
-            <el-button
-              type="danger"
-              size="small"
-              @click="handleDelete(row)"
-            >
-              删除
-            </el-button>
-          </template>
-        </el-table-column>
-      </el-table>
+          </div>
+
+          <div class="task-detail" v-if="expandedTaskId === task.id">
+            <dl>
+              <div v-if="isAdmin">
+                <dt>所属账号</dt>
+                <dd>
+                  {{ task.creatorUsername || '未知' }}
+                  <el-tag size="small" :type="task.creatorRole === 'ADMIN' ? 'danger' : 'success'">
+                    {{ task.creatorRole }}
+                  </el-tag>
+                </dd>
+              </div>
+              <div>
+                <dt>开始时间</dt>
+                <dd>{{ task.startTime || '暂无' }}</dd>
+              </div>
+              <div>
+                <dt>结束时间</dt>
+                <dd>{{ task.endTime || '暂无' }}</dd>
+              </div>
+              <div v-if="task.errorMsg">
+                <dt>失败原因</dt>
+                <dd>{{ task.errorMsg }}</dd>
+              </div>
+            </dl>
+            <div class="task-card-actions">
+              <el-button
+                v-if="['pending', 'running', 'stopping'].includes(task.status)"
+                type="danger"
+                size="small"
+                plain
+                @click.stop="handleStop(task)"
+              >
+                停止
+              </el-button>
+              <el-button
+                v-if="task.status === 'failed'"
+                type="warning"
+                size="small"
+                @click.stop="handleRetry(task)"
+              >
+                重试
+              </el-button>
+              <el-button
+                type="danger"
+                size="small"
+                @click.stop="handleDelete(task)"
+              >
+                删除
+              </el-button>
+            </div>
+          </div>
+        </article>
+      </div>
 
       <!-- 分页 -->
       <el-pagination
@@ -145,7 +166,7 @@
         @current-change="loadTasks"
         style="margin-top: 20px; justify-content: flex-end"
       />
-    </el-card>
+    </section>
 
     <!-- 创建任务对话框 -->
     <el-dialog v-model="dialogVisible" title="创建任务" width="400px">
@@ -190,8 +211,13 @@ const currentPage = ref(1)
 const pageSize = ref(10)
 const total = ref(0)
 const isAdmin = localStorage.getItem('role') === 'ADMIN'
-const selectedTasks = ref([])
+const selectedTaskIds = ref([])
+const expandedTaskId = ref(null)
 let refreshTimer = null
+
+const selectedTasks = computed(() => {
+  return tasks.value.filter(task => selectedTaskIds.value.includes(task.id))
+})
 
 const boardStats = computed(() => {
   const count = (statusList) => tasks.value.filter(task => statusList.includes(task.status)).length
@@ -233,6 +259,8 @@ const loadTasks = async (silent = false) => {
     const res = await getTasks(params)
     tasks.value = res.records || []
     total.value = res.total || 0
+    const visibleIds = new Set(tasks.value.map(task => task.id))
+    selectedTaskIds.value = selectedTaskIds.value.filter(id => visibleIds.has(id))
     setupAutoRefresh()
   } catch (error) {
     if (!silent) {
@@ -256,13 +284,23 @@ const setupAutoRefresh = () => {
   }
 }
 
-const handleSelectionChange = (selection) => {
-  selectedTasks.value = selection
-}
-
 const hasSelectedActiveTasks = computed(() => {
   return selectedTasks.value.some(task => ['pending', 'running', 'stopping'].includes(task.status))
 })
+
+const isTaskSelected = (task) => selectedTaskIds.value.includes(task.id)
+
+const toggleTaskSelection = (task, checked) => {
+  if (checked) {
+    selectedTaskIds.value = Array.from(new Set([...selectedTaskIds.value, task.id]))
+    return
+  }
+  selectedTaskIds.value = selectedTaskIds.value.filter(id => id !== task.id)
+}
+
+const toggleExpand = (task) => {
+  expandedTaskId.value = expandedTaskId.value === task.id ? null : task.id
+}
 
 // 显示创建对话框
 const showCreateDialog = () => {
@@ -370,7 +408,7 @@ const handleBatchDelete = async () => {
     })
     await Promise.all(selectedTasks.value.map(task => deleteTask(task.id)))
     ElMessage.success('批量删除成功')
-    selectedTasks.value = []
+    selectedTaskIds.value = []
     loadTasks()
   } catch (error) {
     if (error !== 'cancel') {
@@ -411,6 +449,13 @@ const getStatusType = (status) => {
     failed: 'danger'
   }
   return map[status] || 'info'
+}
+
+const getStatusClass = (status) => {
+  if (status === 'completed') return 'success'
+  if (status === 'failed') return 'failed'
+  if (['pending', 'running', 'stopping'].includes(status)) return 'running'
+  return 'stopped'
 }
 
 // 获取状态文本
@@ -523,14 +568,56 @@ onUnmounted(() => {
   gap: 10px;
 }
 
-.card-header {
+.task-pool {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  padding: 22px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 28px;
+  background:
+    linear-gradient(rgba(17, 24, 39, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 24, 39, 0.045) 1px, transparent 1px),
+    rgba(255, 255, 255, 0.92);
+  background-size: 28px 28px;
+  box-shadow: 8px 10px 0 rgba(17, 24, 39, 0.05);
+}
+
+.pool-toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
 }
 
-.filter-form {
-  margin-bottom: 20px;
+.pool-toolbar span,
+.pool-toolbar strong {
+  display: block;
+}
+
+.pool-toolbar span {
+  color: #18a0fb;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.pool-toolbar strong {
+  margin-top: 4px;
+  color: #111827;
+  font-size: 20px;
+}
+
+.pool-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.pool-actions .el-select {
+  width: 220px;
 }
 
 .batch-bar {
@@ -566,6 +653,137 @@ onUnmounted(() => {
   line-height: 1.4;
 }
 
+.task-pool-canvas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.task-float-card {
+  position: relative;
+  min-height: 210px;
+  padding: 48px 18px 18px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 24px;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 5px 7px 0 rgba(17, 24, 39, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.task-float-card:hover,
+.task-float-card.expanded {
+  border-color: rgba(24, 160, 251, 0.38);
+  box-shadow: 8px 10px 0 rgba(24, 160, 251, 0.1);
+  transform: translateY(-3px);
+}
+
+.task-float-card.selected {
+  border-color: rgba(27, 196, 125, 0.48);
+}
+
+.task-check {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+}
+
+.task-card-head {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  left: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.task-id {
+  color: #18a0fb;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.status-pill {
+  flex: 0 0 auto;
+  min-width: 74px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.status-pill.success {
+  border: 1px solid #1bc47d;
+  color: #128a5a;
+}
+
+.status-pill.failed {
+  border: 1px solid #f24e1e;
+  color: #c93612;
+}
+
+.status-pill.running {
+  border: 1px solid #18a0fb;
+  color: #0b75bf;
+}
+
+.status-pill.stopped {
+  border: 1px solid #a3aab8;
+  color: #606266;
+}
+
+.task-card-main h3 {
+  margin: 10px 0 18px;
+  color: #111827;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.task-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-detail {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(17, 24, 39, 0.16);
+}
+
+.task-detail dl,
+.task-detail dd {
+  margin: 0;
+}
+
+.task-detail dl {
+  display: grid;
+  gap: 10px;
+}
+
+.task-detail dt {
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.task-detail dd {
+  margin-top: 3px;
+  color: #374151;
+}
+
+.task-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
 @media (max-width: 760px) {
   .task-hero {
     align-items: flex-start;
@@ -574,6 +792,21 @@ onUnmounted(() => {
 
   .hero-actions {
     justify-content: flex-start;
+  }
+
+  .pool-toolbar,
+  .batch-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pool-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .pool-actions .el-select {
+    width: 100%;
   }
 }
 </style>

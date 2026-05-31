@@ -58,21 +58,53 @@ body {
 .el-button--primary {
   background: var(--pc-blue) !important;
   border-color: var(--pc-blue) !important;
+  color: #fff !important;
+}
+
+.el-button--primary:hover,
+.el-button--primary:focus,
+.el-button--primary:active {
+  background: #0b8fe8 !important;
+  border-color: #0b8fe8 !important;
+  color: #fff !important;
+}
+
+.el-button--primary.is-disabled,
+.el-button--primary.is-disabled:hover,
+.el-button--primary.is-disabled:focus {
+  background: rgba(24, 160, 251, 0.5) !important;
+  border-color: rgba(24, 160, 251, 0.1) !important;
+  color: #fff !important;
+}
+
+.el-button.is-link.el-button--primary,
+.el-button.is-text.el-button--primary {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--pc-blue) !important;
+}
+
+.el-button.is-link.el-button--primary:hover,
+.el-button.is-text.el-button--primary:hover {
+  color: #0b8fe8 !important;
 }
 
 .el-button--success {
   background: var(--pc-green) !important;
   border-color: var(--pc-green) !important;
+  color: #fff !important;
 }
 
 .el-button--warning {
   background: var(--pc-orange) !important;
   border-color: var(--pc-orange) !important;
+  color: #111827 !important;
 }
 
 .el-button--danger {
   background: var(--pc-red) !important;
   border-color: var(--pc-red) !important;
+  color: #fff !important;
 }
 
 .el-table {

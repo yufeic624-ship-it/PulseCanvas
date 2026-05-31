@@ -255,20 +255,6 @@ onMounted(async () => {
   overflow: hidden;
 }
 
-.hero-panel::after {
-  content: "";
-  position: absolute;
-  right: 32px;
-  bottom: 22px;
-  width: 220px;
-  height: 74px;
-  border-bottom: 6px solid rgba(162, 89, 255, 0.34);
-  border-right: 6px solid rgba(255, 176, 32, 0.34);
-  border-radius: 55% 42% 45% 55%;
-  transform: rotate(-8deg);
-  pointer-events: none;
-}
-
 .eyebrow {
   margin: 0 0 8px;
   color: #409eff;
