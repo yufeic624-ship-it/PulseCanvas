@@ -2,15 +2,40 @@
   <div class="topic-manage">
     <section class="topic-hero">
       <div>
-        <p class="eyebrow">Topic Pool</p>
-        <h2>话题池</h2>
-        <p>统一管理已加入的微博话题，并继续进入采集、分析和微博原页面。</p>
+        <p class="eyebrow">Step 02 / Topic Pool</p>
+        <h2>确认待采集话题</h2>
+        <p>把热搜或手动话题沉淀为可追踪对象，然后批量或单个启动采集。</p>
       </div>
-      <el-button type="primary" @click="showCreateDialog">
-        <el-icon><Plus /></el-icon>
-        手动加入话题
-      </el-button>
+      <div class="hero-actions">
+        <el-button @click="router.push('/dashboard')">
+          <el-icon><Back /></el-icon>
+          返回选题
+        </el-button>
+        <el-button type="primary" @click="showCreateDialog">
+          <el-icon><Plus /></el-icon>
+          手动加入话题
+        </el-button>
+        <el-button type="success" @click="router.push('/tasks')">
+          <el-icon><Right /></el-icon>
+          进入采集
+        </el-button>
+      </div>
     </section>
+
+    <div class="topic-stats">
+      <div>
+        <strong>{{ topics.length }}</strong>
+        <span>已加入话题</span>
+      </div>
+      <div>
+        <strong>{{ selectedTopics.length }}</strong>
+        <span>当前选择</span>
+      </div>
+      <div>
+        <strong>{{ isAdmin ? '全局' : '个人' }}</strong>
+        <span>数据范围</span>
+      </div>
+    </div>
 
     <el-card>
       <template #header>
@@ -299,10 +324,12 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
-  padding: 24px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #ffffff 0%, #f3f8ff 100%);
-  border: 1px solid #e6edf5;
+  gap: 18px;
+  padding: 30px;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  box-shadow: 8px 10px 0 rgba(27, 196, 125, 0.09);
 }
 
 .eyebrow {
@@ -313,12 +340,50 @@ onMounted(() => {
 
 .topic-hero h2 {
   margin: 0;
-  color: #303133;
+  color: #111827;
+  font-size: clamp(30px, 4vw, 48px);
 }
 
 .topic-hero p:last-child {
   margin-bottom: 0;
   color: #606266;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.topic-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.topic-stats div {
+  padding: 18px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 4px 5px 0 rgba(17, 24, 39, 0.05);
+}
+
+.topic-stats strong,
+.topic-stats span {
+  display: block;
+}
+
+.topic-stats strong {
+  font-size: 28px;
+  color: #111827;
+}
+
+.topic-stats span {
+  margin-top: 4px;
+  color: #6b7280;
 }
 
 .batch-bar {
@@ -328,8 +393,8 @@ onMounted(() => {
   gap: 16px;
   margin-bottom: 14px;
   padding: 10px 12px;
-  border: 1px solid #e6edf5;
-  border-radius: 6px;
+  border: 1px dashed rgba(17, 24, 39, 0.16);
+  border-radius: 14px;
   background: #f8fbff;
   color: #606266;
 }
@@ -337,5 +402,20 @@ onMounted(() => {
 .batch-actions {
   display: flex;
   gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .topic-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+  }
+
+  .topic-stats {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

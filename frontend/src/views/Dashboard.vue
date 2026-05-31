@@ -2,9 +2,9 @@
   <div class="dashboard">
     <section class="hero-panel">
       <div>
-        <p class="eyebrow">微博舆情监测</p>
-        <h1>舆情监测工作台</h1>
-        <p class="hero-desc">从微博热搜选择话题，加入话题池后启动采集，并进入分析与总结流程。</p>
+        <p class="eyebrow">Step 01 / Topic Discovery</p>
+        <h1>选择一个值得追踪的热点</h1>
+        <p class="hero-desc">从微博热搜选择话题，或直接进入已有话题池，继续完成采集、分析和总结。</p>
       </div>
       <div class="hero-actions">
         <el-button type="primary" @click="loadHotTopics" :loading="hotLoading">
@@ -15,17 +15,27 @@
           <el-icon><FolderOpened /></el-icon>
           话题池
         </el-button>
+        <el-button v-if="existingTopics.length > 0" type="success" @click="router.push('/topics')">
+          <el-icon><Right /></el-icon>
+          直接继续
+        </el-button>
       </div>
     </section>
 
-    <el-card class="workflow-card">
-      <el-steps :active="1" finish-status="success" simple>
-        <el-step title="选择热搜" />
-        <el-step title="加入话题" />
-        <el-step title="启动采集" />
-        <el-step title="查看分析" />
-      </el-steps>
-    </el-card>
+    <div class="canvas-hints">
+      <div class="hint-card blue">
+        <strong>发现</strong>
+        <span>从实时热搜捕捉公众注意力</span>
+      </div>
+      <div class="hint-card green">
+        <strong>沉淀</strong>
+        <span>加入话题池，形成可追踪对象</span>
+      </div>
+      <div class="hint-card purple">
+        <strong>流转</strong>
+        <span>一键进入采集和分析流程</span>
+      </div>
+    </div>
 
     <el-row :gutter="20">
       <el-col :xs="24" :lg="16">
@@ -51,10 +61,10 @@
           <el-empty v-if="!hotLoading && hotTopics.length === 0" description="暂无热搜数据，请联系管理员检查 Cookie 池" />
 
           <div v-else class="hot-list" v-loading="hotLoading">
-            <div v-for="topic in hotTopics" :key="topic.keyword" class="hot-card">
-              <div class="rank">#{{ topic.rank }}</div>
-              <div class="hot-main">
-                <div class="hot-title">{{ topic.title }}</div>
+          <div v-for="topic in hotTopics" :key="topic.keyword" class="hot-card">
+            <div class="rank">#{{ topic.rank }}</div>
+            <div class="hot-main">
+              <div class="hot-title">{{ topic.title }}</div>
                 <div class="hot-meta">
                   <span>{{ topic.heat || '热度未知' }}</span>
                   <span>{{ topic.source || 'weibo' }}</span>
@@ -193,17 +203,35 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-height: calc(100vh - 112px);
 }
 
 .hero-panel {
-  min-height: 170px;
-  padding: 28px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #ffffff 0%, #eef6ff 55%, #fff3f3 100%);
+  min-height: 210px;
+  padding: 32px;
+  border-radius: 24px;
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid #e6edf5;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  box-shadow: 8px 10px 0 rgba(24, 160, 251, 0.09);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  right: 32px;
+  bottom: 22px;
+  width: 220px;
+  height: 74px;
+  border-bottom: 6px solid rgba(162, 89, 255, 0.34);
+  border-right: 6px solid rgba(255, 176, 32, 0.34);
+  border-radius: 55% 42% 45% 55%;
+  transform: rotate(-8deg);
+  pointer-events: none;
 }
 
 .eyebrow {
@@ -214,8 +242,10 @@ onMounted(async () => {
 
 h1 {
   margin: 0;
-  font-size: 30px;
-  color: #1f2d3d;
+  max-width: 720px;
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.06;
+  color: #111827;
 }
 
 .hero-desc {
@@ -226,11 +256,52 @@ h1 {
 .hero-actions {
   display: flex;
   gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
-.workflow-card,
 .quick-card {
   margin-top: 20px;
+}
+
+.canvas-hints {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hint-card {
+  padding: 16px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 4px 5px 0 rgba(17, 24, 39, 0.05);
+}
+
+.hint-card strong,
+.hint-card span {
+  display: block;
+}
+
+.hint-card strong {
+  font-size: 20px;
+}
+
+.hint-card span {
+  margin-top: 6px;
+  color: #6b7280;
+}
+
+.hint-card.blue {
+  border-color: rgba(24, 160, 251, 0.32);
+}
+
+.hint-card.green {
+  border-color: rgba(27, 196, 125, 0.32);
+}
+
+.hint-card.purple {
+  border-color: rgba(162, 89, 255, 0.32);
 }
 
 .card-header,
@@ -259,10 +330,17 @@ h1 {
 
 .hot-card {
   gap: 14px;
-  padding: 14px;
-  border: 1px solid #ebeef5;
-  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 16px;
   background: #fff;
+  box-shadow: 3px 4px 0 rgba(17, 24, 39, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hot-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 8px 0 rgba(24, 160, 251, 0.08);
 }
 
 .rank {
@@ -328,6 +406,10 @@ h1 {
 
   .hot-actions {
     justify-content: flex-start;
+  }
+
+  .canvas-hints {
+    grid-template-columns: 1fr;
   }
 }
 </style>

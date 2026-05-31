@@ -1,10 +1,27 @@
 <template>
   <div class="summary-page" v-loading="loading">
+    <section class="summary-hero">
+      <div>
+        <p class="eyebrow">Step 05 / AI Summary</p>
+        <h2>AI 智能总结</h2>
+        <p>当前版本先基于已有舆情报告数据进行展示，后续可在获得批准后接入新的 AI 总结接口。</p>
+      </div>
+      <div class="hero-actions">
+        <el-button @click="router.push('/analysis')">
+          <el-icon><Back /></el-icon>
+          返回分析
+        </el-button>
+        <el-button type="primary" @click="router.push('/dashboard')">
+          开始新流程
+        </el-button>
+      </div>
+    </section>
+
     <el-card v-if="report.topic">
       <template #header>
         <div class="card-header">
           <div>
-            <p class="eyebrow">舆情研判报告</p>
+            <p class="report-eyebrow">智能研判报告</p>
             <h2>{{ report.topic.topicName }}</h2>
             <p>{{ report.topic.keyword || '暂无关键词' }}</p>
           </div>
@@ -146,9 +163,17 @@
       </el-card>
     </el-card>
 
-    <el-empty v-else description="请选择一个话题查看总结">
-      <el-button type="primary" @click="router.push('/topics')">返回话题池</el-button>
-    </el-empty>
+    <div v-else class="empty-summary">
+      <div class="empty-card">
+        <span class="empty-icon">AI</span>
+        <h3>请选择一个话题生成总结</h3>
+        <p>从分析页选择单个话题进入这里，可以查看风险等级、观点聚类、证据链和代表评论。</p>
+        <div>
+          <el-button type="primary" @click="router.push('/analysis')">去选择话题</el-button>
+          <el-button @click="router.push('/topics')">返回话题池</el-button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -236,17 +261,49 @@ onMounted(loadReport)
   color: #303133;
 }
 
+.summary-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding: 30px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 8px 10px 0 rgba(255, 176, 32, 0.12);
+}
+
+.eyebrow,
+.report-eyebrow {
+  margin: 0 0 6px;
+  color: #ff8a00;
+  font-weight: 800;
+}
+
+.summary-hero h2 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 48px);
+  color: #111827;
+}
+
+.summary-hero p:last-child {
+  margin: 8px 0 0;
+  color: #6b7280;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
 .card-header {
   display: flex;
   justify-content: space-between;
   gap: 16px;
   align-items: center;
-}
-
-.eyebrow {
-  margin: 0 0 6px;
-  color: #409eff;
-  font-weight: 600;
 }
 
 h2 {
@@ -272,8 +329,8 @@ h2 {
   gap: 12px;
   margin-bottom: 20px;
   padding: 16px;
-  border: 1px solid #e6edf5;
-  border-radius: 8px;
+  border: 1px dashed rgba(17, 24, 39, 0.16);
+  border-radius: 18px;
   background: #f8fbff;
 }
 
@@ -288,9 +345,10 @@ h2 {
 
 .metric {
   padding: 18px;
-  border-radius: 8px;
+  border-radius: 18px;
   border: 1px solid #ebeef5;
   background: #fafafa;
+  box-shadow: 3px 4px 0 rgba(17, 24, 39, 0.04);
 }
 
 .metric span,
@@ -331,8 +389,9 @@ h2 {
   margin-bottom: 12px;
   padding: 14px;
   border: 1px solid #ebeef5;
-  border-radius: 8px;
+  border-radius: 18px;
   background: #fff;
+  box-shadow: 3px 4px 0 rgba(17, 24, 39, 0.04);
 }
 
 .cluster-title {
@@ -350,5 +409,54 @@ h2 {
   margin: 6px 0;
   color: #606266;
   line-height: 1.6;
+}
+
+.empty-summary {
+  display: grid;
+  place-items: center;
+  min-height: 420px;
+}
+
+.empty-card {
+  max-width: 520px;
+  padding: 34px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 24px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 8px 10px 0 rgba(162, 89, 255, 0.1);
+}
+
+.empty-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #a259ff;
+  color: #fff;
+  font-weight: 900;
+}
+
+.empty-card h3 {
+  margin: 18px 0 8px;
+  font-size: 24px;
+}
+
+.empty-card p {
+  margin: 0 0 18px;
+  color: #6b7280;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .summary-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+  }
 }
 </style>

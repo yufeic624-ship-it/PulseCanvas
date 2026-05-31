@@ -1,9 +1,39 @@
 <template>
   <div class="task-manage">
+    <section class="task-hero">
+      <div>
+        <p class="eyebrow">Step 03 / Collection Board</p>
+        <h2>采集进度看板</h2>
+        <p>查看任务状态、实时进度和异常信息。采集完成后进入舆情分析画布。</p>
+      </div>
+      <div class="hero-actions">
+        <el-button @click="router.push('/topics')">
+          <el-icon><Back /></el-icon>
+          返回话题池
+        </el-button>
+        <el-button type="primary" @click="showCreateDialog">
+          <el-icon><Plus /></el-icon>
+          创建任务
+        </el-button>
+        <el-button type="success" @click="router.push('/analysis')">
+          <el-icon><Right /></el-icon>
+          进入分析
+        </el-button>
+      </div>
+    </section>
+
+    <div class="task-board">
+      <div v-for="item in boardStats" :key="item.label" class="board-card" :class="item.tone">
+        <span>{{ item.label }}</span>
+        <strong>{{ item.value }}</strong>
+        <em>{{ item.desc }}</em>
+      </div>
+    </div>
+
     <el-card>
       <template #header>
         <div class="card-header">
-          <span>采集任务管理</span>
+          <span>任务明细</span>
           <el-button type="primary" @click="showCreateDialog">
             <el-icon><Plus /></el-icon>
             创建任务
@@ -153,11 +183,12 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getTopics, getTasks, createTask, retryTask, stopTask, deleteTask } from '../api'
 
 const route = useRoute()
+const router = useRouter()
 const loading = ref(false)
 const dialogVisible = ref(false)
 const submitting = ref(false)
@@ -172,6 +203,16 @@ const total = ref(0)
 const isAdmin = localStorage.getItem('role') === 'ADMIN'
 const selectedTasks = ref([])
 let refreshTimer = null
+
+const boardStats = computed(() => {
+  const count = (statusList) => tasks.value.filter(task => statusList.includes(task.status)).length
+  return [
+    { label: '全部任务', value: tasks.value.length, desc: '当前筛选范围', tone: 'blue' },
+    { label: '运行中', value: count(['pending', 'running', 'stopping']), desc: '自动轮询刷新', tone: 'green' },
+    { label: '已完成', value: count(['completed']), desc: '可进入分析', tone: 'purple' },
+    { label: '异常/停止', value: count(['failed', 'stopped']), desc: '可重试或删除', tone: 'orange' }
+  ]
+})
 
 const taskForm = reactive({
   topicId: null
@@ -415,6 +456,97 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+.task-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding: 30px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 8px 10px 0 rgba(162, 89, 255, 0.09);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #a259ff;
+  font-weight: 800;
+}
+
+.task-hero h2 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 48px);
+  color: #111827;
+}
+
+.task-hero p:last-child {
+  margin: 8px 0 0;
+  color: #6b7280;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.task-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.board-card {
+  padding: 18px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 4px 5px 0 rgba(17, 24, 39, 0.05);
+}
+
+.board-card span,
+.board-card strong,
+.board-card em {
+  display: block;
+}
+
+.board-card span {
+  color: #6b7280;
+  font-weight: 700;
+}
+
+.board-card strong {
+  margin-top: 8px;
+  font-size: 34px;
+}
+
+.board-card em {
+  margin-top: 4px;
+  color: #6b7280;
+  font-size: 13px;
+  font-style: normal;
+}
+
+.board-card.blue {
+  border-color: rgba(24, 160, 251, 0.32);
+}
+
+.board-card.green {
+  border-color: rgba(27, 196, 125, 0.32);
+}
+
+.board-card.purple {
+  border-color: rgba(162, 89, 255, 0.32);
+}
+
+.board-card.orange {
+  border-color: rgba(255, 176, 32, 0.38);
+}
+
 .card-header {
   display: flex;
   justify-content: space-between;
@@ -432,8 +564,8 @@ onUnmounted(() => {
   gap: 16px;
   margin-bottom: 14px;
   padding: 10px 12px;
-  border: 1px solid #e6edf5;
-  border-radius: 6px;
+  border: 1px dashed rgba(17, 24, 39, 0.16);
+  border-radius: 14px;
   background: #f8fbff;
   color: #606266;
 }
@@ -456,5 +588,26 @@ onUnmounted(() => {
   color: #606266;
   font-size: 12px;
   line-height: 1.4;
+}
+
+@media (max-width: 1100px) {
+  .task-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .task-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+  }
+
+  .task-board {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

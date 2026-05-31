@@ -1,5 +1,13 @@
 <template>
   <div class="admin-page">
+    <section class="admin-hero">
+      <div>
+        <p class="eyebrow">System Settings</p>
+        <h2>系统设置</h2>
+        <p>维护账号和微博 Cookie 池。Cookie 由后端统一调度，供热搜与采集任务使用。</p>
+      </div>
+    </section>
+
     <el-row :gutter="20">
       <el-col :xs="24" :lg="10">
         <el-card>
@@ -235,6 +243,32 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.admin-hero {
+  margin-bottom: 20px;
+  padding: 30px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 8px 10px 0 rgba(242, 78, 30, 0.08);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #f24e1e;
+  font-weight: 800;
+}
+
+.admin-hero h2 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 48px);
+  color: #111827;
+}
+
+.admin-hero p:last-child {
+  margin: 8px 0 0;
+  color: #6b7280;
+}
+
 .card-header {
   display: flex;
   justify-content: space-between;

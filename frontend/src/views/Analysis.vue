@@ -1,5 +1,37 @@
 <template>
   <div class="analysis">
+    <section class="analysis-hero">
+      <div>
+        <p class="eyebrow">Step 04 / Analysis Canvas</p>
+        <h2>舆情分析画布</h2>
+        <p>滚动浏览话题，查看情感分布、评论趋势、关键词和风险评论。</p>
+      </div>
+      <div class="hero-actions">
+        <el-button @click="router.push('/tasks')">
+          <el-icon><Back /></el-icon>
+          返回采集
+        </el-button>
+        <el-button type="primary" :disabled="!selectedTopicId" @click="goSummary">
+          <el-icon><Right /></el-icon>
+          AI 智能总结
+        </el-button>
+      </div>
+    </section>
+
+    <div class="topic-rail" v-if="topics.length">
+      <button
+        v-for="topic in topics"
+        :key="topic.id"
+        type="button"
+        class="topic-chip"
+        :class="{ active: selectedTopicId === topic.id }"
+        @click="selectTopic(topic.id)"
+      >
+        <strong>{{ topic.topicName }}</strong>
+        <span>{{ topic.keyword || '暂无关键词' }}</span>
+      </button>
+    </div>
+
     <!-- 话题选择 -->
     <el-card class="mb-20">
       <el-form :inline="true">
@@ -14,9 +46,9 @@
               v-for="topic in topics"
               :key="topic.id"
               :label="topic.topicName"
-              :value="topic.id"
-            />
-          </el-select>
+            :value="topic.id"
+          />
+        </el-select>
         </el-form-item>
       </el-form>
     </el-card>
@@ -174,7 +206,7 @@
 
 <script setup>
 import { ref, reactive, onMounted, computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import VChart from 'vue-echarts'
 import { use } from 'echarts/core'
@@ -187,6 +219,7 @@ use([CanvasRenderer, PieChart, LineChart, TitleComponent, TooltipComponent, Lege
 
 const topics = ref([])
 const route = useRoute()
+const router = useRouter()
 const selectedTopicId = ref(null)
 const summary = reactive({
   total: 0,
@@ -209,6 +242,10 @@ const loadTopics = async () => {
   try {
     const res = await getTopics()
     topics.value = res || []
+    if (!selectedTopicId.value && topics.value.length > 0) {
+      selectedTopicId.value = topics.value[0].id
+      await loadData()
+    }
   } catch (error) {
     ElMessage.error('加载话题列表失败')
   }
@@ -288,6 +325,19 @@ const openPost = (row) => {
   }
 }
 
+const selectTopic = async (topicId) => {
+  selectedTopicId.value = topicId
+  currentPage.value = 1
+  sentimentFilter.value = ''
+  await loadData()
+}
+
+const goSummary = () => {
+  if (selectedTopicId.value) {
+    router.push({ path: '/summary', query: { topicId: selectedTopicId.value } })
+  }
+}
+
 // 计算百分比
 const getPercent = (value, total) => {
   if (!total) return 0
@@ -318,10 +368,14 @@ const pieOption = computed(() => ({
     {
       type: 'pie',
       radius: '60%',
+      itemStyle: {
+        borderWidth: 3,
+        borderColor: '#fff'
+      },
       data: [
-        { value: summary.positive || 0, name: '正面' },
-        { value: summary.neutral || 0, name: '中性' },
-        { value: summary.negative || 0, name: '负面' }
+        { value: summary.positive || 0, name: '正面', itemStyle: { color: '#1bc47d' } },
+        { value: summary.neutral || 0, name: '中性', itemStyle: { color: '#a3aab8' } },
+        { value: summary.negative || 0, name: '负面', itemStyle: { color: '#f24e1e' } }
       ],
       emphasis: {
         itemStyle: {
@@ -350,6 +404,22 @@ const lineOption = computed(() => ({
       data: trendData.value.map(item => item.count),
       type: 'line',
       smooth: true,
+      symbol: 'circle',
+      symbolSize: 9,
+      lineStyle: {
+        width: 5,
+        color: '#18a0fb',
+        shadowBlur: 8,
+        shadowColor: 'rgba(24, 160, 251, 0.22)'
+      },
+      itemStyle: {
+        color: '#fff',
+        borderColor: '#18a0fb',
+        borderWidth: 3
+      },
+      areaStyle: {
+        color: 'rgba(24, 160, 251, 0.08)'
+      },
       markPoint: {
         data: report.value?.peak?.date ? [
           { name: '峰值', coord: [report.value.peak.date, report.value.peak.count], value: report.value.peak.count }
@@ -360,15 +430,102 @@ const lineOption = computed(() => ({
 }))
 
 onMounted(async () => {
-  await loadTopics()
   if (route.query.topicId) {
     selectedTopicId.value = parseInt(route.query.topicId)
+  }
+  await loadTopics()
+  if (selectedTopicId.value) {
     await loadData()
   }
 })
 </script>
 
 <style scoped>
+.analysis-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding: 30px;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 8px 10px 0 rgba(24, 160, 251, 0.09);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #18a0fb;
+  font-weight: 800;
+}
+
+.analysis-hero h2 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 48px);
+  color: #111827;
+}
+
+.analysis-hero p:last-child {
+  margin: 8px 0 0;
+  color: #6b7280;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.topic-rail {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  padding: 2px 4px 10px;
+}
+
+.topic-chip {
+  flex: 0 0 280px;
+  padding: 14px;
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  border-radius: 18px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 4px 5px 0 rgba(17, 24, 39, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.topic-chip:hover,
+.topic-chip.active {
+  transform: translateY(-2px);
+  border-color: rgba(162, 89, 255, 0.5);
+  box-shadow: 6px 8px 0 rgba(162, 89, 255, 0.1);
+}
+
+.topic-chip strong,
+.topic-chip span {
+  display: block;
+}
+
+.topic-chip strong {
+  overflow: hidden;
+  color: #111827;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topic-chip span {
+  margin-top: 6px;
+  overflow: hidden;
+  color: #6b7280;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .mb-20 {
   margin-bottom: 20px;
 }
@@ -432,5 +589,16 @@ onMounted(async () => {
 .peak-box p {
   width: 100%;
   margin: 0;
+}
+
+@media (max-width: 760px) {
+  .analysis-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+  }
 }
 </style>
